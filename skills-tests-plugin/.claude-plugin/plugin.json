@@ -1,0 +1,7 @@
+{
+  "name": "skills-tests",
+  "version": "1.0.0",
+  "description": "Skills de test : test unitaire (TDD, quatre piliers, doubles de test) et test front-end (Testing Library, Vitest browser mode, Playwright).",
+  "author": { "name": "IFNTI" },
+  "license": "MIT"
+}
