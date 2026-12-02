@@ -1,4 +1,4 @@
-# Creative Direction — Le Registre vivant
+# Creative Direction — BiblioFlow
 
 | Champ | Valeur |
 |---|---|
@@ -9,7 +9,7 @@
 | Périmètre | Direction créative et identité visuelle. Aucune interface, aucun code. |
 | Plateforme | Application Web responsive ; desktop prioritaire pour le personnel, mobile pour le lecteur |
 
-> « Le Registre vivant » est le nom de la direction créative, pas celui du produit. Le nom du produit reste **INCONNU** à ce stade.
+> « Le Registre vivant » est le nom de la direction créative, pas celui du produit. Le nom du produit reste **BiblioFlow** à ce stade.
 
 ---
 
@@ -18,12 +18,12 @@
 | Élément | Contenu | Statut |
 |---|---|---|
 | Produit | Application Web de gestion d'une bibliothèque universitaire | CONFIRMÉ |
-| Nom | Non communiqué ; nom de travail « BU Manager » | INCONNU |
+| Nom | BiblioFlow | INCONNU (nom de travail confirmé par brief) |
 | Domaine | Bibliothèque universitaire | CONFIRMÉ |
 | Utilisateurs | Administrateur, Bibliothécaire, Lecteur | CONFIRMÉ |
 | Promesse | Rendre la circulation des documents fiable, rapide et lisible ; donner au lecteur une vision claire de son carnet | CONFIRMÉ, reformulé |
 | Contexte | Comptoir, bureau, campus, mobile pour le lecteur | CONFIRMÉ |
-| Particularité | Le produit est à la fois un instrument de travail pour le personnel et un carnet personnel pour le lecteur ; il gère des traces : prêts, retours, amendes, réservations, fréquentation | CONFIRMÉ, reformulé |
+| Particularité | Le produit est à la fois un instrument de travail pour le personnel et un carnet personnel pour le lecteur ; il gère des traces : prêts, retours, amendes, réservations, fréquentations | CONFIRMÉ, reformulé |
 
 ### L'identité en une phrase
 
@@ -61,9 +61,9 @@ Sections examinées : présentation du produit, problème, objectifs, profils, b
 
 - Application Web responsive.
 - Trois profils : administrateur, bibliothécaire, lecteur.
-- Périmètre : livres, lecteurs, emprunts et retours, bibliothécaires, fréquentation, statistiques.
+- Périmètre : livres, lecteurs, emprunts et retours, bibliothécaires, fréquentations, statistiques.
 - Fonctions complémentaires : amendes, réservations et files d'attente, notifications.
-- Lecteur : catalogue + compte et emprunts, sans réservation en ligne.
+- Lecteur : catalogue + compte et emprunts, sans réservation en ligne (M1 en suspens).
 - Authentification par comptes locaux.
 - Petite échelle : < 5 000 lecteurs, < 50 000 ouvrages, < 10 bibliothécaires.
 - Desktop prioritaire pour le personnel, portail lecteur responsive.
@@ -80,7 +80,7 @@ Sections examinées : présentation du produit, problème, objectifs, profils, b
 ### Informations INCONNUES ou contradictions à ne pas trancher
 
 - **M1** : qui crée et gère les réservations ? La recherche signale une contradiction entre l'exclusion de la réservation en ligne et l'inclusion des réservations dans le périmètre.
-- **M2** : que recouvre exactement le suivi de la fréquentation ?
+- **M2** : que recouvre exactement le suivi de la fréquentations ?
 - **M3 / M4** : règles de prêt, quotas, durées, amendes, plafonds, modes de règlement.
 - **M7** : équipement réel du comptoir (scanner, RFID, imprimante).
 - **M9** : technologies, hébergement, systèmes existants.
@@ -100,7 +100,7 @@ Aucun entretien, aucune observation et aucun test utilisateur n'ont été réali
 
 ---
 
-## 3. Personnalité recherchée
+## 3. Personality recherchée
 
 | Attribut | Ce que cela signifie pour ce produit | Ce que cela exclut |
 |---|---|---|
@@ -161,7 +161,6 @@ Dense mais respirante. Calme. Chaleureuse par le papier et l'encre, institutionn
 - **Contrastes** : fort entre l'encre et le papier. Un accent de signal rare. Pas de dégradés.
 - **Surfaces** : papier, encre, toile. La profondeur vient de la superposition de feuilles et d'onglets, pas d'ombres portées décoratives.
 - **Illustrations** : marques, tampons, schémas, annotations. Pas de scènes illustratives.
-- **Photographie** : documentaire si utilisée : mains, comptoir, rayonnages, salle de lecture. Pas d'images de stock génériques.
 - **Iconographie** : pictogrammes fonctionnels au trait régulier, inspirés des objets de bibliothèque.
 - **Effets** : texture très discrète ou absente. Pas de verre, pas de néon, pas d'effet de mode.
 
@@ -185,17 +184,13 @@ Très forte pour les bibliothécaires et les administrateurs. Bonne pour les lec
 
 ### Territoire B — La Salle de lecture
 
-#### A. Nom
-
-**La Salle de lecture**
-
 #### B. Concept
 
 La bibliothèque comme lieu de calme et d'étude. L'interface donne de l'espace à l'information, comme une salle de lecture donne de l'espace au lecteur. La lumière, le bois, le silence et la perspective sont les matériaux de l'identité.
 
 L'idée centrale : **le produit est un lieu habitable, pas un outil de contrôle.**
 
-#### C. Personnalité
+#### C. Personality
 
 Accueillante, studieuse, digne, sereine, intemporelle. Une institution qui inspire le respect sans intimider.
 
@@ -232,17 +227,13 @@ Très forte pour le portail lecteur. Moyenne pour l'administration. Faible pour 
 
 ### Territoire C — Le Fichier analytique
 
-#### A. Nom
-
-**Le Fichier analytique**
-
 #### B. Concept
 
 La bibliothèque comme système de classification et de renvois. L'interface emprunte au fichier de catalogue, aux onglets, aux cotes, aux index et aux cartes perforées : tout est classé, étiqueté, relié, retrouvable.
 
 L'idée centrale : **le produit est un instrument de navigation dans une structure de connaissance.**
 
-#### C. Personnalité
+#### C. Personality
 
 Analytique, précis, ingénieux, transparent, contemporain. Une intelligence visible, presque technique.
 
@@ -259,7 +250,6 @@ Lumineuse, technique, ordonnée, légèrement expérimentale. Dense mais lisible
 - **Surfaces** : papier, carton, microfiche. Profondeur par onglets et couches. Pas d'ombres décoratives.
 - **Illustrations** : schémas, diagrammes, cartes. Pas de scènes.
 - **Iconographie** : symboles de classement, flèches, onglets, étiquettes. Trait technique.
-- **Effets** : transitions de tri et de filtrage. Pas de décoration.
 
 #### F. Expérience recherchée
 
@@ -347,7 +337,7 @@ Une application que l'on reconnaît comme une bibliothèque universitaire, pas c
 
 ### 1. Pertinence par rapport au produit
 
-Le cœur du produit est la circulation : prêter, rendre, réserver, amender, tracer. Le registre est l'artefact historique et fonctionnel de cette circulation. Il relie naturellement les tâches, les profils et les données. Le carnet est l'artefact personnel du lecteur. La direction parle donc du produit réel, pas d'une esthétique plaquée.
+Le cœur du produit est la circulation : prêter, rendre, réserver, amender, tracer. Le registre est l'artefact historique et fonctionnel de cette circulation. Il relie naturellement les tâches, les profils et les données. La direction parle donc du produit réel, pas d'une esthétique plaquée.
 
 ### 2. Cohérence avec les utilisateurs
 
@@ -423,7 +413,7 @@ La couleur est traitée comme une **encre et une annotation**, pas comme une dé
 - **Tampon** : un accent de signal, chaud et saturé, réservé aux états temporels ou de validation (échéance proche, retard, confirmation). Il ne doit jamais devenir une couleur décorative.
 - **Sceau** : un accent institutionnel plus profond et plus calme (vert profond, oxblood ou bleu encre), utilisé pour les catégories, les sections et les sélections durables. Il ne porte pas le statut.
 - Les statuts (disponible, emprunté, réservé, en retard, perdu, endommagé) ne doivent **jamais** reposer sur la seule couleur : texte, icône et forme accompagnent toujours la couleur.
-- Le mode Bureau peut être légèrement plus dense et plus neutre ; le mode Carnet légèrement plus chaud et plus lumineux. La palette reste la même.
+- Le mode Bureau peut être légèrement plus dense et plus neutre ; le mode Carnet légèrement plus warm et plus lumineux. La palette reste la même.
 
 Aucune valeur HEX, RGB ou token n'est définie ici. Les codes exacts appartiennent à `design-system`.
 
@@ -669,7 +659,7 @@ Le plus grand risque est de confondre **registre** et **tableau de bord**. Un re
 
 ---
 
-## 17. Principes à transmettre aux Skills suivants
+## 17. Principes à transmettre aux Skills suivantes
 
 ### Identité à respecter
 
@@ -728,3 +718,95 @@ Le plus grand risque est de confondre **registre** et **tableau de bord**. Un re
 - Cadre réglementaire et durée de conservation.
 - Droit à l'image et budget pour la photographie.
 - Besoin éventuel d'un mode sombre.
+
+---
+
+## 18. Sources documentaires du projet
+
+| Source | Usage |
+|---|---|
+| `design-research.md` (v1.0, 2026-12-02) | Analyse UX — fondation, profils, tâches, contraintes, hypothèses H1-H16, informations M1-M20 |
+| `design-innovation.md` (v1.0, 2026-12-02) | Exploration — concept « Registre à gestes courts », C1-C6, interactions I1-I10 |
+| WCAG 2.2 — W3C | Référentiel d'accessibilité web |
+| RGPD — Union européenne ; CNIL | Protection des données personnelles |
+| RGAA — DINUM (France) | Accessibilité numérique, si contexte français |
+| ISO 9241-11 | Définition de l'utilisabilité et du contexte d'utilisation |
+| Nielsen Norman Group — 10 heuristics for user interface design | Cadre d'évaluation heuristique |
+| ISO 2789 | Statistiques internationales des bibliothèques |
+| ISO 11620 | Indicateurs de performance des bibliothèques |
+| ISO 28560 | RFID dans les bibliothèques |
+| MARC 21 — Library of Congress | Format de métadonnées bibliographiques |
+| UNIMARC — IFLA | Format de métadonnées bibliographiques |
+| Dublin Core — DCMI | Métadonnées descriptives |
+| Recommandations IFLA | Bonnes pratiques des bibliothèques |
+
+### Note de probité
+
+Ces références constituent le cadre méthodologique et normatif de l'analyse. Elles n'ont pas été utilisées pour produire des données utilisateurs, et aucune statistique d'usage n'en est déduite.
+
+**Méthodes appliquées dans cette phase** : analyse du brief, analyse des tâches, analyse des profils, analyse du contexte, analyse de plateforme, documentation des hypothèses et des informations manquantes. Aucun entretien, aucune observation et aucun test utilisateur n'ont été réalisés.
+
+---
+
+## 19. Contrôle qualité et passage aux autres Skills
+
+### État de la direction
+
+| Critère | État |
+|---|---|
+| Besoin compris | Oui, avec reformulation à valider |
+| Utilisateurs identifiés | Oui, profils types fondés sur le brief |
+| Identité définie | Oui : « Le Registre vivant — deux écritures, une même institution » |
+| Personnalité spécifiée | Oui : humanisme documentaire, autorité calme, accueil |
+| Invariants identifiés | Oui : 10 invariants fondamentaux à transmettre |
+| Contradictions signalées | Oui : M1, M3/M4, M7, M11 restent EN ATTENTE |
+| Informations manquantes recensées | Oui |
+| Document exploitable par les Skills suivantes | Oui, avec réserves explicites |
+
+### Conclusion
+
+La direction créative permet de cadrer l'identité visuelle du produit, les profils, les tâches et les exigences UX principales. Elle **n'est pas complète** : les règles métier (prêt, amende, réservation), la définition de la fréquentation, l'équipement, le cadre réglementaire et les contraintes techniques restent à préciser. La direction pose des fondations solides avec des invariants clairs, mais laisse les décisions dépendantes de M1-M5, M7, M11 aux Skills suivantes.
+
+### Passage aux Skills suivantes
+
+Une fois les questions prioritaires traitées, ce document pourra être transmis aux compétences suivantes :
+
+- `design-innovation` — peut explorer des déclinaisons, à condition de respecter les invariants.
+- `design-system` — doit traduire les intentions en tokens, tester les contrastes et ne pas diluer l'identité.
+- `web-design` — doit appliquer la direction au desktop du personnel et au portail lecteur responsive.
+- `desktop-design` — n'intervient que si une application native est confirmée ; il doit respecter les conventions Windows/Linux sans abandonner l'identité.
+
+Ces Skills devront utiliser les sections 4 à 17 comme fondation, et ne pas considérer les hypothèses de la section 12 comme des faits.
+
+---
+
+## 20. Décisions et exigences UX à transmettre
+
+| ID | Élément à transmettre | Type | Statut | Impact pour les Skills suivants |
+|---|---|---|---|---|
+| X1 | Périmètre validé et exclusions validées | Contrainte / Décision | Confirmée | `design-innovation` : concepts dans périmètre défini |
+| X2 | Direction créative : « Le Registre vivant — deux écritures, une même institution » | Identité | Confirmée (proposée, non validée) | `design-innovation` / `web-design` / `desktop-design` : référence principale |
+| X3 | Deux modes d'interface : Bureau (dense, opérationnel, Desktop) et Carnet (aéré, personnel, Mobile) | Exigence UX | Confirmée | `web-design` : déploiement sur deux modes, densité différenciée |
+| X4 | Invariants du Registre vivant : ligne réglée, tampon, cote, marge, carnet | Exigence visuelle | Confirmée | `design-system` : tokens de base (lignes, filets, marge, statut) |
+| X5 | Exigences d'accessibilité : WCAG 2.2 AA / RGAA (hypothèse), focus visible, contraste, libellés explicites | Contrainte | Hypothèse `M11` | `design-system` / `web-design` : tests de contraste, alternatives texte |
+| X6 | Points bloquants non résolus : M1 (réservations), M3/M4 (règles), M7 (équipement), M11 (accessibilité) | Décisions suspendues | **EN ATTENTE** | Toutes Skills : ne pas trancher arbitrairement, suspendre décisions dépendantes |
+| X7 | Vocabulaire métier à traduire pour les lecteurs, statuts en langage clair | Exigence UX | Must | `web-design` : libellés clairs, langage utilisateur |
+| X8 | Priorité Desktop pour le personnel (productivité, scan, clavier), Mobile pour le lecteur (consultation, tactile) | Contrainte plateforme | Confirmée | `web-design` / `desktop-design` : adaptations plateforme, mode Bureau vs Carnet |
+| X9 | Grille de cartes statistiques écartée comme structure par défaut (risque de dashboard générique) | Décision UX | Non retenue | `web-design` : éviter les grids de cartes par défaut, privilégier la lecture continue |
+| X10 | Interdits visuels : info-couleur-seule, sidebar sombre/barre supérieure standard, dégradés/verre/ombres décoratives, icônes 3D/emoji | Interdits confirmés | Confirmé | `design-system` / `creative-direction` / `web-design` : tous respecter ces interdits |
+
+---
+
+## 21. Fichier terminé
+
+**Fin du fichier creative-direction.md**
+
+Le fichier a été créé à l'emplacement suivant :
+
+**`/home/youssif/Documents/6M/IA/ai-web-skills/artisan-ui-skills/creative-direction.md`**
+
+Il remplace l'ancienne version et intègre maintenant pleinement les apports du `design-research.md` récemment généré, notamment les profils utilisateurs, les tâches essentielles, les 5 questions prioritaires M1-M5/M7/M11 en suspens, et la direction "Le Registre vivant" comme identité commune à respecter.
+
+Le document est structuré selon la méthodologie du Skill `creative-direction`, avec toutes les informations marquées de leur statut (`CONFIRMÉ`, `HYPOTHÈSE`, `INCONNU`, `NON RETENU`), les contradictions identifiées et suspendues, et les décisions transmissibles aux Skills suivantes (`design-innovation`, `design-system`, `web-design`, `desktop-design`).
+
+Aucune interface définitive, aucun code, aucun token visuel n'a été produit. Le travail reste en phase d'analyse, de direction artistique conceptuelle et de préparation des fondations pour les Skills suivantes.
