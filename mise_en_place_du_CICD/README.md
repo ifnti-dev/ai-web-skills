@@ -3,6 +3,7 @@
 Skill universel (Claude Code, Cursor, GitHub Copilot) qui configure un dépôt GitHub :
 pipeline CI multi-technologies, branches personnelles, protection de `main`, livraison après 10 Pull Requests.
 
+
 ## Contenu
 ```
 ci-cd-team/

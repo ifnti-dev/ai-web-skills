@@ -3,6 +3,7 @@ name: ci-cd-team
 description: Met en place une architecture CI/CD d'équipe sur n'importe quel dépôt GitHub - pipeline GitHub Actions qui détecte automatiquement la stack (Node.js, Python, Java/Spring Boot, PHP/Laravel, Go, .NET, Rust, Docker), branches personnelles feat/<nom> ou dev/<nom>, protection de main (push direct interdit, Pull Request + CI obligatoires) et livraison conditionnée à 10 Pull Requests fusionnées. À utiliser dès que l'utilisateur parle de CI/CD, GitHub Actions, pipeline, protection de branche, branch protection, workflow d'équipe, pull requests obligatoires, bloquer le push sur main ou règle des 10 PR, même sans citer ce skill.
 ---
 
+
 # ci-cd-team
 
 Ce fichier est **autonome** : il contient tout le code nécessaire. L'agent crée lui-même, dans le dépôt cible,
