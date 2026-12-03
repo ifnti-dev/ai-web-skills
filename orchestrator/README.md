@@ -6,7 +6,7 @@ Un méta-skill conçu pour coordonner l'exécution de plusieurs skills par un ag
 
 ## Objectif
 
-Lorsqu'un agent IA enchaîne plusieurs compétences (génération de style, création visuelle, analyse, écriture), il peut arriver qu'une étape échoue silencieusement ou que l'agent suppose à tort qu'une tâche est terminée. **`skill-orchestrator-v2`** agit comme un superviseur de workflow qui :
+Lorsqu'un agent IA enchaîne plusieurs compétences (génération de style, création visuelle, analyse, écriture), il peut arriver qu'une étape échoue silencieusement ou que l'agent suppose à tort qu'une tâche est terminée. **`skill-orchestrator`** agit comme un superviseur de workflow qui :
 
 1. **Planifie** le pipeline d'exécution (séquentiel ou parallèle) et définit des critères de succès précis avant chaque appel.
 2. **Surveille** le cycle de vie de chaque skill (`Planned` -> `Executed` -> `Verified`).
@@ -28,8 +28,8 @@ Lorsqu'un agent IA enchaîne plusieurs compétences (génération de style, cré
 
 ## Installation
 
-1. Téléchargez le fichier `SKILL.md` du skill **`skill-orchestrator-v2`**.
-2. Placez-le dans le répertoire des skills de votre agent (par exemple `.agents/skills/skill-orchestrator-v2/SKILL.md` ou importez-le via l'interface de gestion des skills de votre plateforme).
+1. Téléchargez le fichier `SKILL.md` du skill **`skill-orchestrator`**.
+2. Placez-le dans le répertoire des skills de votre agent (par exemple `.agents/skills/skill-orchestrator/SKILL.md` ou importez-le via l'interface de gestion des skills de votre plateforme).
 3. Vérifiez que le skill est bien activé dans la configuration de votre agent.
 
 ---
@@ -37,7 +37,7 @@ Lorsqu'un agent IA enchaîne plusieurs compétences (génération de style, cré
 ## Exemples d'utilisation
 
 ### 1. Enchaînement de plusieurs skills avec audit
-> *« Utilise `skill-orchestrator-v2` pour coordonner `my-style` et `affiche-pro-generator` afin de concevoir une affiche promotionnelle, puis génère le rapport d'audit complet. »*
+> *« Utilise `skill-orchestrator` pour coordonner `my-style` et `affiche-pro-generator` afin de concevoir une affiche promotionnelle, puis génère le rapport d'audit complet. »*
 
 ### 2. Diagnostic après une tâche complexe
 > *« Exécute ce workflow multi-étapes et affiche le rapport d'audit détaillant quels skills ont fonctionné, lesquels ont nécessité un retry et pourquoi. »*
@@ -61,4 +61,4 @@ Lorsqu'un agent IA enchaîne plusieurs compétences (génération de style, cré
 ## Bonnes pratiques
 
 * **Ne pas inventer de skills :** L'orchestrateur ne doit piloter que les skills réellement présents et actifs dans votre environnement.
-* **Éviter les doublons :** Si vous possédez une première version (`skill-orchestrator`), désactivez-la dans vos paramètres afin de laisser `skill-orchestrator-v2` gérer vos workflows sans conflit.
+
