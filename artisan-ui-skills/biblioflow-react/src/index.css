@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens CSS - BiblioFlow (re-import after Tailwind base pour écraser si besoin) */
+@import url('./tokens.css');
+
+/* Personnalisations additionnelles du Design System */
