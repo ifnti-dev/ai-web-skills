@@ -51,7 +51,7 @@ Pour chaque tâche, identifier :
 
 Exemple :
 
-Tâche : enregistrer un nouveau livre.
+Tâche : enregistrer une nouvelle ressource.
 
 1. Accéder à la gestion des livres.
 2. Demander l'ajout d'un livre.
