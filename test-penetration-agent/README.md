@@ -1,4 +1,4 @@
-# 🛡️ Agent de Test de Pénétration Éthique (`test-penetration-agent`)
+#  Agent de Test de Pénétration Éthique (`test-penetration-agent`)
 
 Un **Agent Skill** standardisé conçu pour guider un assistant IA dans la conduite, la structuration et le reporting d'audits de sécurité et de tests d'intrusion éthiques. 
 
@@ -6,7 +6,7 @@ Il aligne les actions de l'IA sur les référentiels internationaux de cyberséc
 
 ---
 
-## 📋 Référentiels intégrés
+##  Référentiels intégrés
 
 Ce skill repose sur quatre standards reconnus de l'industrie :
 * **Méthodologie :** [PTES](http://pentest-standard.org) (7 phases) et [NIST SP 800-115](https://nist.gov) (*Technical Guide to Information Security Testing and Assessment*).
@@ -16,7 +16,7 @@ Ce skill repose sur quatre standards reconnus de l'industrie :
 
 ---
 
-## 📁 Structure du dossier
+##  Structure du dossier
 
 Votre dossier contient uniquement ces deux fichiers :
 
@@ -28,7 +28,7 @@ test-penetration-agent/
 
 ---
 
-## ⚙️ Installation
+##  Installation
 
 Copiez le dossier `test-penetration-agent/` dans le répertoire dédié aux skills de votre outil IA :
 
@@ -44,7 +44,7 @@ Copiez le dossier `test-penetration-agent/` dans le répertoire dédié aux skil
 
 ---
 
-## 🚀 Utilisation
+##  Utilisation
 
 ### 1. Utilisation spécifique dans OpenCode
 * **Vérification :** Lancez OpenCode dans votre terminal et tapez la commande `/skills` pour confirmer que `test-penetration-agent` est bien détecté (redémarrez OpenCode si vous venez de copier le dossier).
@@ -80,7 +80,7 @@ Pour éviter le blocage du **Garde-fou obligatoire (Section 0)**, fournissez dè
 
 ---
 
-## 🔒 Garde-fous et Éthique
+##  Garde-fous et Éthique
 
 Par conception, cet agent **refusera d'agir** si :
 1. Aucune autorisation explicite (mandat écrit ou lab personnel) et aucun périmètre précis ne sont déclarés.
@@ -89,6 +89,6 @@ Par conception, cet agent **refusera d'agir** si :
 
 ---
 
-## 📄 Licence et Responsabilité
+##  Licence et Responsabilité
 
 Ce skill est destiné exclusivement aux professionnels de la cybersécurité, développeurs, auditeurs et étudiants évoluant dans un **cadre légal et autorisé**. L'auteur décline toute responsabilité en cas d'utilisation malveillante ou non autorisée.
