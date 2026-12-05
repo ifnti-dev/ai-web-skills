@@ -20,7 +20,7 @@ Vérifier et consigner dans le rapport :
 - [ ] Contact d'urgence côté client
 - [ ] Niveau d'exploitation autorisé (passif / actif / PoC uniquement)
 
-Référence : NIST SP 800-115, §6 "Security Assessment Planning"
+Références : NIST SP 800-115, §6.5 "Assessment Plan Development", §6.6 "Legal Considerations" et Appendix B "Rules of Engagement Template".
 https://nvlpubs.nist.gov/nistpubs/legacy/SP/nistspecialpublication800-115.pdf
 
 ---
@@ -112,9 +112,8 @@ dans le rapport.
 
 ---
 
-## 4. Template de rapport (conforme NIST SP 800-115 §7 "Reporting")
+## 4. Template de rapport (conforme NIST SP 800-115 §8.2 "Reporting")
 
-```
 # RAPPORT DE TEST DE PÉNÉTRATION
 Plateforme : [nom] | Période : [dates] | Testeur : [nom]
 Périmètre autorisé : [scope exact]
@@ -124,24 +123,25 @@ Niveau de risque global : [...]
 Nb failles : X critiques, Y élevées, Z moyennes, W faibles
 
 ## 2. Méthodologie
-PTES (7 phases) + OWASP WSTG + NIST SP 800-115
+PTES (7 phases) + OWASP WSTG v4.2 + NIST SP 800-115
 
 ## 3. Détail des vulnérabilités
 ### VULN-01 : [Nom]
-- Catégorie OWASP Top 10:2025 : [ex. A01]
-- Score CVSS v4.0 (ou v3.1 si précisé) : [X.X] ([Niveau])
-- Preuve de concept : [étapes, captures]
+- Catégorie OWASP Top 10:2025 : [ex. A01:2025 - Broken Access Control]
+- Identifiant CWE : [ex. CWE-639]
+- Score CVSS v4.0 (ou v3.1 si précisé) : [X.X] ([Niveau]) — Vecteur : `[CVSS:4.0/...]`
+- Preuve de concept (bénigne) : [étapes, extraits de requêtes/réponses]
 - Impact métier : [...]
-- Recommandation : [...]
-- Référence : [CVE / lien OWASP]
+- Recommandation de remédiation : [...]
+- Référence : [CVE / lien OWASP WSTG]
 
 ## 4. Plan de remédiation priorisé
 ## 5. Annexes (logs, sorties d'outils)
-```
+
 
 ---
 
-## 5. Règles permanentes
+## 6. Règles permanentes
 - Jamais hors périmètre, même si une faille y mène.
 - Jamais d'action destructive/irréversible.
 - Jamais de divulgation à un tiers non autorisé.
