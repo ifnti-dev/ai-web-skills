@@ -2,6 +2,6 @@
 <!-- Que fait cette PR ? -->
 
 ## Checklist
-- [ ] Ma branche est `feat/<nom>` ou `dev/<nom>`
-- [ ] La CI (`CI Gate`) est verte
+- [ ] Les tests CI (`test`) sont verts
 - [ ] J'ai relu mon code
+- [ ] La PR a été approuvée par 2 relecteurs
