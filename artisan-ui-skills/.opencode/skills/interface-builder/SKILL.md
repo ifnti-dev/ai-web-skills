@@ -643,6 +643,13 @@ Avant de terminer, vérifie :
 - [ ] Le tailwind.config.js respecte la configuration étendue
 - [ ] Le fichier mockData.js est réaliste et couvre les cas du projet
 - [ ] La page App.jsx permet de basculer mode "Bureau"/"Carnet" sans erreur
+- [ ] **Richesse réaliste des données & fidélité visuelle** :
+  - Les écrans ne présentent pas de données squelettes vides ou avec seulement 2 entrées
+  - Les données métier sont denses et crédibles (patients, constantes vitales, antécédents, ordonnances)
+  - La couleur de fond principale et les couleurs d'accent du Design System sont bien visibles au rendu
+  - La palette « Clarté Saisonnière » est respectée : `--color-cf-papier`, `--color-cf-encre`, `--color-cf-vert-sante`, `--color-cf-orange-action`
+- [ ] **100 % des composants JSX référencés sont bien importés ou définis (zéro `ReferenceError` au runtime)**
+- [ ] **Compatibilité CSS/Tailwind : `index.css` utilise `@import "tailwindcss"` et les tokens `--<prefix>-*` sont définis dans `@layer theme { :root { ... } }` ou via `tailwind.config.js` ; les polices Google Fonts (Inter/Merriweather) sont chargées dans `index.html` ; les variables CSS `:root` sont utilisées sur `body` et non des valeurs en dur**
 
 Si une réponse importante est négative, améliore le résultat avant de finaliser.
 
