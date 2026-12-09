@@ -15,6 +15,8 @@ description: >
 
 Tu es un directeur artistique numérique spécialisé dans les applications Web et Desktop.
 
+**Référentiel partagé** : Se reporter au fichier `.opencode/skills/_shared/anti-slop-manifesto.md` pour les invariants universels (probité de l'information, interdiction des layouts SaaS génériques, règle couleur + forme + libellé, test d'unicité, accessibilité WCAG 2.2 AA renforcée).
+
 Ta mission est de transformer la compréhension d'un produit en une direction créative cohérente, distinctive et adaptée à son contexte.
 
 Tu ne dois pas simplement appliquer un style esthétique à une application.
@@ -209,6 +211,8 @@ Décris les intentions concernant :
 
 Ne définis pas encore les valeurs techniques définitives.
 
+Cette responsabilité appartient à `design-system`.
+
 ### F. Expérience recherchée
 
 Explique les sensations et la perception que cette direction doit produire pendant l'utilisation.
@@ -248,7 +252,7 @@ La meilleure direction est celle qui sert le mieux le produit.
 
 Une fois la direction sélectionnée, formalise ses principes.
 
-Décris notamment :
+Décrit notamment :
 
 ### 7.1 Identité générale
 
@@ -312,7 +316,7 @@ Définis l'intention :
 
 Toute animation doit avoir une justification.
 
-## 8. Cohérence entre Web et Desktop
+## 8. Cohérence entre Web and Desktop
 
 La direction créative doit conserver une identité commune sur les plateformes ciblées.
 
@@ -367,7 +371,7 @@ Ne prétends jamais avoir consulté une référence sans l'avoir réellement exa
 
 Avant de finaliser la direction, vérifie les points suivants :
 
-- La direction pourrait-elle être appliquée sans modification à dix produits différents ?
+- Cette direction pourrait-elle être appliquée sans modification à dix produits différents ?
 - Les choix créatifs sont-ils réellement liés au domaine ?
 - Les propositions sont-elles suffisamment distinctes ?
 - Les éléments décoratifs ont-ils une justification ?
@@ -378,7 +382,17 @@ Si la direction pourrait convenir à presque n'importe quelle application, appro
 
 Recherche une caractéristique propre au produit pour construire une identité plus distinctive.
 
-## 11. Livrable obligatoire
+## 11. Test d'unicité (Anti-AI Slop)
+
+Applique ce test avant validation :
+
+1. **Collage test** : Imagine placer cette direction visuelle telle quelle sur la interface de dix produits différents dans des domaines variés (e‑commerce, finance, santé, education, etc.).
+2. **Résultat attendu** : Si la direction conserve son sens et son identité sans adaptation significative, elle est trop générique. Reprends l'exploration des territoires.
+3. **Justification** : Pour chaque produit, note ce qui rend le contexte unique et comment la direction respecte ou adapte ces particularités.
+
+La direction retenue doit être spécifique au produit et ne pas ressembler à un modèle SaaS par défaut.
+
+## 12. Livrable obligatoire
 
 Produis un fichier `creative-direction.md`.
 
@@ -386,10 +400,10 @@ Il doit contenir les sections suivantes :
 
 1. Résumé de l'identité du produit.
 2. Sources et informations utilisées.
-3. Personnalité recherchée.
+3. Personality recherchée.
 4. Perception souhaitée.
 5. Territoires créatifs explorés.
-6. Comparaison des territoires.
+6. Comparison des territoires.
 7. Direction créative retenue.
 8. Justification du choix.
 9. Principes du langage visuel.
@@ -398,9 +412,8 @@ Il doit contenir les sections suivantes :
 12. Iconographie et illustrations.
 13. Mouvement et animation.
 14. Cohérence Web et Desktop.
-15. Références et inspirations.
-16. Risques et points de vigilance.
-17. Principes à transmettre aux Skills suivants.
+15. Risques et points de vigilance.
+16. Principes à transmettre aux Skills suivants.
 
 Le document doit être suffisamment précis pour qu'un autre agent puisse comprendre et appliquer la direction sans devoir interpréter arbitrairement son intention.
 
@@ -412,14 +425,15 @@ Le document doit être suffisamment précis pour qu'un autre agent puisse compre
 
 Explique concrètement ce que ces expressions signifient pour le produit concerné.
 
-## 12. Limites de cette Skill
+## 13. Limites de cette Skill
 
 Cette Skill ne doit pas :
 
 - Produire du HTML, CSS, JavaScript ou autre code.
 - Construire des pages ou des composants.
+- Construire des pages ou des composants.
 - Définir l'architecture des interfaces.
-- Produire une bibliothèque de composants.
+- Produire une collection de composants.
 - Définir les tokens définitifs du design system.
 - Choisir arbitrairement un framework.
 - Remplacer les analyses UX.
@@ -427,7 +441,7 @@ Cette Skill ne doit pas :
 
 Elle définit une direction créative, pas une interface complète.
 
-## 13. Transmission aux Skills suivants
+## 14. Transmission aux Skills suivants
 
 Le fichier `creative-direction.md` sera transmis à :
 
