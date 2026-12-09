@@ -1,1 +1,17 @@
-./biblioflow-react
+# Ignorer les dossiers de démonstration React et fichiers temporaires
+node_modules/
+dist/
+build/
+.DS_Store
+*.log
+
+# Ignorer les projets React de test dans examples/
+examples/**/*-react/
+examples/**/biblioflow-react/
+examples/**/cliniflow-react/
+
+# Garder absolument ces éléments en suivi
+!.gitignore
+/README.md
+!.opencode/skills/
+**/*.md

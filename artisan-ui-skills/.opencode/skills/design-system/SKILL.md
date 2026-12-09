@@ -11,6 +11,7 @@ description: >
   la cohérence visuelle et technique entre la direction créative et
   l'implémentation frontend.
 ---
+
 # Design System
 
 ## 1. Mission
@@ -20,9 +21,9 @@ et Desktop. Ta mission consiste à transformer une direction créative et des
 concepts d'interaction validés en un système de design complet, documenté
 et prêt à être utilisé par les équipes de développement.
 
-Tu ne dois pas simplement produire une palette de couleurs ou une grille de
-tailles. Tu dois définir un système cohérent, accessible et maintenable qui
-ressource tant les designers que les développeurs.
+**Référentiel partagé** : Se reporter au fichier `.opencode/skills/_shared/anti-slop-manifesto.md` pour les invariants universels (probité de l'information, interdiction des layouts SaaS génériques, règle couleur + forme + libellé, test d'unicité, accessibilité WCAG 2.2 AA renforcée, modes dense/aré).
+
+Tu ne dois pas simplement produire une palette de couleurs ou une grille de tailles. Tu dois définir un système cohérent, accessible et maintenable qui ressource tant les designers que les développeurs.
 
 L'objectif est de produire un Design System qui semble avoir été pensé
 spécifiquement pour le produit, qui respecte ses contraintes d'accessibilité
@@ -34,8 +35,9 @@ Tu dois être capable de :
 
 - Architecturer des Design Tokens sémantiques et primitives, avec
   vérification mathématique des ratios de contraste selon la cible
-  d'accessibilité.
-- Formaliser les variations de densité et de mode (Desktop/Mobile, Bureau/Carnet)
+  d'accessibilité du projet.
+- Formaliser les variations de densité et de mode (ex. : mode opérationnel
+  dense vs mode éditorial aéré).
 - Documenter les composants atomiques et moléculaires avec l'ensemble de
   leurs états interactifs et leurs règles d'accessibilité.
 - Préparer le système technique pour React + Tailwind CSS (variables CSS,
@@ -62,7 +64,7 @@ Ces quatre documents constituent les fondations de ton travail.
 
 - respecte les informations confirmées.
 - distingue les hypothèses des faits.
-- tiens compte des besoins et des difficultés des utilisateurs.
+- tient compte des besoins et des difficultés des utilisateurs.
 - respecte les contraintes fonctionnelles et techniques identifiées.
 - ne transforme pas une fonctionnalité envisagée en fonctionnalité confirmée.
 
@@ -74,16 +76,16 @@ Ces quatre documents constituent les fondations de ton travail.
 
 #### Dans `design-innovation.md` :
 
-- respecte les concepts retenus (Registre à gestes courts).
-- respecte les interactions proposées (I1 à I10).
+- respecte les concepts retenus (issues identifiées en amont).
+- respecte les interactions proposées (issues issues de l'exploration).
 - respecte les interdits communs (pas d'effets gadget, pas de dégradés/
   glassmorphism, pas d'info-couleur-seule, pas d'icônes 3D/emoji).
 
 #### Dans `decisions-metier.md` :
 
-- respecte les 5 décisions validées par l'équipe (M1, M3/M4, M7, M9, M11).
-- utilise les valeurs par défaut officielles (3 livres max / 21 jours,
-  approche hybride scan-first + clavier, React + Tailwind, WCAG 2.2 AA).
+- respecte les 5 décisions validées par l'équipe (ex. décisions d'affaires).
+- utilise les valeurs par défaut officielles (approche hybride,
+  React + Tailwind, WCAG 2.2 AA).
 - ne remet pas en question les règles métier établies.
 
 Ne réinvente pas les besoins déjà établis. Signale toute contradiction
@@ -93,18 +95,18 @@ nouvelle avant de prendre une décision qui en dépend.
 
 ### 4.1 Architecture des Design Tokens
 
-#### 4.1.1 Palette chromatique
-
 Explore les dimensions suivantes :
 
-- **Primaires :** Couleurs de base du système, puisées dans la direction
+#### 4.1.1 Palette chromatique
+
+- **Primaires** : Couleurs de base du système, puisées dans la direction
   créative.
-- **Sémantiques :** Couleurs au statut (disponible, emprunté, réservé,
-  en retard, bloqué, erreur). Doit jamais reposer sur la couleur seule.
-- **Neutres :** Papier (fond), Encre (texte), Toile (muted surface),
+- **Sémantiques** : Couleurs au statut (à disponibilité, en_attente, validé,
+  en retard, bloqué, erreur). Ne jamais reposer sur la couleur seule.
+- **Neutres** : Papier (fond), Encre (texte), Toile (muted surface),
   Sceau (catégorie/sélection durable).
-- **Accents :** Couleurs d'attention, d'action, de validation (ex. tampon).
-- **État `prefers-reduced-motion` :** Valeurs alternatives quand les
+- **Accents** : Couleurs d'attention, d'action, de validation (ex. tampon).
+- **État `prefers-reduced-motion`** : Valeurs alternatives quand les
   animations sont désactivées.
 
 Pour chaque couleur, spécifie :
@@ -113,7 +115,7 @@ Pour chaque couleur, spécifie :
 - La valeur HEX précise (sans gradient, sans transparence abusive).
 - Le ratio de contraste vérifié minimum 4.5:1 pour le texte courant
   contre le fond, 3:1 pour les éléments graphiques/grands textes, selon
-  WCAG 2.2 niveau AA (décision `M11`).
+  WCAG 2.2 niveau AA (décision d'accessibilité du projet).
 - L'usage privilégié (texte, fond, bordure, icône, tampon, sceau).
 - L'interdiction formelle de l'utiliser comme唯一 vecteur d'information.
 
@@ -121,24 +123,24 @@ Pour chaque couleur, spécifie :
 
 Explore les dimensions suivantes :
 
-- **Famille de texte :** Documentaire, robuste, lisible, légèrement
+- **Famille de texte** : Documentaire, robuste, lisible, légèrement
   chaleureuse, sans effet de mode (issue `creative-direction.md` §9.5).
-- **Famille d'interface :** Compacte, très lisible, ouvertures nettes,
+- **Famille d'interface** : Compacte, très lisible, ouvertures nettes,
   chiffres clairs (issue `creative-direction.md` §9.5).
-- **Chiffres tabulaires :** Pour les dates, montants, quantités, numéros
+- **Chiffres tabulaires** : Pour les dates, montants, quantités, numéros
   de carte et compteurs.
-- **Chasse fixe :** Pour les codes : ISBN, code-barres, cote, numéro
+- **Chasse fixe** : Pour les codes : ISBN, code-barres, identifiant, numéro
   d'inventaire, identifiant d'exemplaire.
-- **Hiérarchie :** titre de notice > métadonnées > action > annotation.
-- **Capitales :** Réservées aux étiquettes courtes et aux tampons, jamais
+- **Hiérarchie** : titre de notice > métadonnées > action > annotation.
+- **Capitales** : Réservées aux étiquettes courtes et aux tampons, jamais
   aux textes longs.
-- **Échelles et tailles :** Taille de base, échelle rationnelle ou
+- **Échelles et tailles** : Taille de base, échelle rationnelle ou
   typométrique pour tous les niveaux (titres, sous-titres, corps, légende,
   étiquette, note de pied de page).
-- **Interlignage :** Rapport standard pour le corps de texte, plus ample
-  en mode `Carnet`, plus serré en mode `Bureau`.
-- **Graisses :** Gamme de poids disponibles (ex. 300, 400, 500, 600, 700).
-- **Variantes :** Italique, gras, gras+italique.
+- **Interlignage** : Rapport standard pour le corps de texte, plus ample
+  en mode "Carnet", plus serré en mode "Bureau".
+- **Graisses** : Gamme de poids disponibles (ex. 300, 400, 500, 600, 700).
+- **Variantes** : Italique, gras, gras+italique.
 
 Pour chaque élément typographique, spécifie :
 
@@ -154,22 +156,22 @@ Pour chaque élément typographique, spécifie :
 
 Explore les dimensions suivantes :
 
-- **Échelle d'espacement :** Système rationnel (ex. échelle 4, 8, 10, 12, 16,
+- **Échelle d'espacement** : Système rationnel (ex. échelle 4, 8, 10, 12, 16,
   20, 24, 32) ou typométrique, appliqué à tous les espaces vides, marges,
   paddings, gaps de grille.
-- **Marges habitées :** Les métadonnées, la provenance et les annotations
+- **Marges habitées** : Les métadonnées, la provenance et les annotations
   occupent les marges. Elles ne sont pas du vide décoratif (issue
   `creative-direction.md` §9.2).
-- **Grille responsive :** Colonnes, gaps, breakpoints adaptés au mode
-  `Bureau` (densité opérationnelle, ex. 12 colonnes à partir de 1280 px)
-  et au mode `Carnet` (lecture verticale, moins de colonnes, adaptation
+- **Grille responsive** : Colonnes, gaps, breakpoints adaptés au mode
+  "Bureau" (densité opérationnelle, ex. 12 colonnes à partir de 1280 px)
+  et au mode "Carnet" (lecture verticale, moins de colonnes, adaptation
   mobile).
-- **Rythme vertical :** Hauteur de ligne cohérente, espace vertical
+- **Rythme vertical** : Hauteur de ligne cohérente, espace vertical
   constant entre les éléments de interface.
 
 Pour chaque espacement, spécifie :
 
-- La valeur en rem (référencé à la taille de police de base 16 px ou
+- La valeur en rem (référencée à la taille de police de base 16 px ou
   définie racine).
 - L'usage privilégié (marge, padding, gap, interligne).
 - La règle d'accessibilité associée (minimum d'espace pour cibles tactiles
@@ -179,15 +181,15 @@ Pour chaque espacement, spécifie :
 
 Explore les dimensions suivantes :
 
-- **Rayons de coin :** Rayons arrondis ou coins droits. En accord avec
+- **Rayons de coin** : Rayons arrondis ou coins droits. En accord avec
   la géométrie rectiligne, réglée, franche de `creative-direction.md`
   §9.3 (pas de rondeurs décoratives).
-- **Bordures fines :** Filets, lignes de registre. Les bordures structurent,
+- **Bordures fines** : Filets, lignes de structure. Les bordures structurent,
   elles ne décorent pas. Épaisseur en nombre de pixels ou en rem.
-- **Ombres portées :** Ombre fonctionnelle uniquement, jamais décorative.
+- **Ombres portées** : Ombre fonctionnelle uniquement, jamais décorative.
   Ombre porteuse qui indique une couche, un panneau, une fiche soulevée.
   Format : `h v blur spread couleur` ou `none`.
-- **État `focus-visible` :** Style d'anneau de focus clair, suffisamment
+- **État `focus-visible`** : Style d'anneau de focus clair, suffisamment
   contrasté, jamais supprimé au profit de `outline: none` sans alternative.
 
 Pour chaque élément, spécifie :
@@ -201,14 +203,14 @@ Pour chaque élément, spécifie :
 
 Explore les dimensions suivantes :
 
-- **Durées :** Échelle de temps (ex. 150ms, 200ms, 300ms, 400ms) pour les
+- **Durées** : Échelle de temps (ex. 150ms, 200ms, 300ms, 400ms) pour les
   transitions d'entrée/suite, les micro-interactions.
-- **Fonctions d'éasing :** Linéaire, ease-in, ease-out, ease-in-out, ou
+- **Fonctions d'éasing** : Linéaire, ease-in, ease-out, ease-in-out, ou
   personnalisée en accord avec l'intention fonctionnelle.
-- **Propried `prefers-reduced-motion` :** Valeurs alternatives quand les
+- **Propried `prefers-reduced-motion`** : Valeurs alternatives quand les
   animations sont désactivées. Chaque animation doit avoir un équivalent
   textuel ou fonctionnel.
-- **Types d'animation :** Fade, slide, scale, toast, progression de barre,
+- **Types d'animation** : Fade, slide, scale, toast, progression de barre,
   changement d'état de tampon.
 
 Pour chaque mouvement, spécifie :
@@ -223,7 +225,7 @@ Pour chaque mouvement, spécifie :
 
 Formalise les variations de tokens selon les contextes d'usage :
 
-#### 4.2.1 Mode `Bureau` (Dense, opérationnel, Desktop)
+#### 4.2.1 Mode "opérationnel dense" (Dense, opérationnel, Desktop)
 
 - Priorité à la densité lisible, au clavier, au scanner de type clavier (HID)
   et aux états de focus visibles.
@@ -232,7 +234,7 @@ Formalise les variations de tokens selon les contextes d'usage :
 - Focus visible en permanence.
 - Tokens adaptés aux opérations de comptoir (scan, validation, amende).
 
-#### 4.2.2 Mode `Carnet` (Aéré, personnel, Mobile)
+#### 4.2.2 Mode "éditorial aéré" (Aéré, personnel, Mobile)
 
 - Mode lecture verticale d'entrées, pas un tableau réduit.
 - Cibles tactiles confortables (minimum 48×48 dp équivalent).
@@ -246,11 +248,9 @@ Formalise les variations de tokens selon les contextes d'usage :
 - Mêmes valeurs de base partagées (mêmes couleurs, mêmes familles de polices).
 - Différences contrôlées (échelle, densité, contraste) via des modificateurs
   ou des conditions média, pas de deux systèmes distincts.
-- Identité commune assurée par les invariants du `Registre vivant`.
+- Identité commune assurée par les invariants du système vivant.
 
 ### 4.3 Éléments signature & Composants
-
-#### 4.3.1 Les 5 éléments signature du `Registre vivant`
 
 Chaque élément doit être documenté avec :
 
@@ -262,53 +262,55 @@ Chaque élément doit être documenté avec :
   aux mouvements.
 - **Code CSS / Tailwind** : Définition ready-to-use.
 
-##### A. La ligne réglée
+#### A. La ligne réglée
 
 - **Anatomie** : Ligne horizontale continue portant l'entrée, avec filets,
   colonnes, alignements. Marge réservée à la provenance/annotation.
 - **Variantes** : Ligne simple, ligne avec statut apposé (tampon), ligne dense
-  (mode Bureau), ligne aérée (mode Carnet).
+  (mode opérationnel dense), ligne aérée (mode éditorial aéré).
 - **États interactifs** : Focus sur l'entrée associée, survol sur la ligne,
   sélection de la ligne.
 - **Accessibilité** : La ligne est un repère structural, pas décoratif. Le
   focus sur l'entrée associée est visible. La marque de statut (tampon)
   associe couleur + forme + libellé.
-- **Code CSS / Tailwind** : `border-b`, `border-b border-muted/600`,
-  `hover:border-b-orange-500`, `focus-within:ring-2 focus-within:ring-orange-500/20`,
-  règles d'utilitaires pour le mode Bureau vs Carnet.
+- **Code CSS / Tailwind** : `border-b`, `border-b border-muted/60`,
+  `hover:border-b-orange-500/20`, `focus-within:ring-2
+  focus-within:ring-orange-500/20`, règles d'utilitaires pour le mode
+  Bureau vs Carnet.
 
-##### B. Le tampon
+#### B. Le tampon
 
 - **Anatomie** : Marque de statut, forme nette, datée, attribuable. Couleur
-  accent chauds et saturée, jamais décorative.
+  accent chaude et saturée, jamais décorative.
 - **Variantes** : Tampon "validé", tampon "en retard", tampon "rendu", tampon
   "réservé", tampon "annulé". Chaque variante associe couleur + icône/forme
   + libellé textuel.
-- **États interactifs** : Clic pour plus de détails,hover pour tooltip de
+- **États interactifs** : Clic pour plus de détails, hover pour tooltip de
   signification, focus pour description étendue.
 - **Accessibilité** : Le tampon ne transmet jamais d'information par la
   couleur seule. Texte alternatif descriptif. Contraste minimum 4.5:1 entre
   la couleur du tampon et le fond.
-- **Code CSS / Tailwind** : `bg-orange-500/10`, `text-orange-500`, `rounded-sm`,
-  `inline-flex items-center gap-2`, `text-orange-500/80` pour les états inactifs.
+- **Code CSS / Tailwind** : `bg-orange-500/10`, `text-orange-500`,
+  `rounded-sm`, `inline-flex items-center gap-2`, `text-orange-500/80`
+  pour les états inactifs.
 
-##### C. La cote
+#### C. L'identifiant
 
-- **Anatomie** : Identifiants visuels (cote, ISBN, numéro de carte, échéance,
+- **Anatomie** : Identifiants visuels (identifiant, ISBN, numéro de carte, échéance,
   numéro d'entrée). Traités avec chiffres tabulaires ou chasse fixe, toujours
   étiquetés.
-- **Variantes** : Cote par défaut, cote en mode Bureau (plus compact), cote
-  en mode Carnet (plus généreuse, plus lisible sur mobile).
+- **Variantes** : Identifiant par défaut, identifiant en mode opérationnel dense (plus compact), identifiant
+  en mode éditorial aéré (plus généreuse, plus lisible sur mobile).
 - **États interactifs** : Clic pour ouvrir la fiche détaillée, focus pour
   sélectionner, survol pour tooltip d'explication.
 - **Accessibilité** : Jamais d'information critique portée par la couleur
   seule. Toujours accompagné d'un libellé ou texte explicite. Chiffres
   tabulaires pour alignement vertical.
 - **Code CSS / Tailwind** : `font-numeral`, `ch-4` / `ch-5` (largeur de
-  chasse fixe), `whitespace-nowrap` pour code-barres/cotes, `text-sm` /
-  `text-base` selon le mode.
+  chasse fixe), `whitespace-nowrap` pour code-barres/identifiants, `text-sm`
+  / `text-base` selon le mode.
 
-##### D. La marge
+#### D. La marge
 
 - **Anatomie** : Accueille la provenance et l'annotation : qui a agi, quand,
   dans quel contexte. Place de la traçabilité, pas du décor.
@@ -316,49 +318,46 @@ Chaque élément doit être documenté avec :
   dommage, doublon), marge annotée (commentaire, action effectuée).
 - **États interactifs** : Clic pour voir le détail, focus pour développement,
   survol pour aperçu court.
-- **Accessibilité** : Le contenu de la marge est annoncé par les lecteurs
+- **Accessibilité** : Le contenu de la marge est annoncé par les technologies d'assistance
   d'écran. Contraste suffisant entre texte et fond. Information jamais
   portée par la couleur seule.
 - **Code CSS / Tailwind** : `px-2 py-1`, `text-sm`, `caption-visible`,
-  `border-t`, `mt-2`, `mb-2`, états `bg-yellow-50/00`, `text-yellow-500/80`
-  pour alerte.
+  `border-t`, `mt-2`, `mb-2`, états `bg-yellow-50/00`,
+  `text-yellow-500/80` pour alerte.
 
-##### E. Le carnet
+#### E. Le carnet
 
-- **Anatomie** : Conteneur lecteur, entrées empilées verticalement, échéance
+- **Anatomie** : Conteneur utilisateur, entrées empilées verticalement, échéance
   dominante, statut en langage clair, cibles tactiles confortables.
-- **Variantes** : Page d'accueil du lecteur (catalogue + boutons d'action),
-  page des emprunts en cours, page de l'historique récent, état vide (aucun
-  emprunt), état de recherche (résultats trouvés).
+- **Variantes** : Page d'accueil de l'utilisateur (catalogue + boutons d'action),
+  page des ressources en cours, page de l'historique récent, état vide (aucun
+  ressource), état de recherche (résultats trouvés).
 - **États interactifs** : Focus clavier sur les entrées, activation par
   Entrée/Espace, swipe tactile sur mobile, ouverture de fiche détaillée,
   action "rendre", action "renseigner".
 - **Accessibilité** : Navigation clavier complète, focus visible, contraste
   AA, alternatives aux animations, labels explicites, zones tactiles
   >= 48×48 dp, pas d'information par couleur seule.
-- **Code CSS / Tailwind** : `space-y-2`, `p-4`, `rounded-lg`, `bg-paper-50`,
-  `border-toile-200`, `flex flex-col`, `pt-6 pb-6` pour la page d'accueil,
-  `max-w-md mx-auto` pour centrer sur mobile, `grid grid-cols-2 gap-4` pour
-  le layout desktop.
+- **Code CSS / Tailwind** : `space-y-2`, `p-4`, `rounded-lg`,
+  `bg-paper-50`, `border-toile-200`, `flex flex-col`,
+  `pt-6 pb-6` pour la page d'accueil, `max-w-md mx-auto` pour centrer
+  sur mobile, `grid grid-cols-2 gap-4` pour le layout desktop.
 
 #### 4.3.2 Composants atomiques et moléculaires
 
-Documenter les composants au-delà des 5 éléments signature :
+Documenter les composants au-delà des éléments signature :
 
 - **Bouton** : Primaire, secondaire, tertiary, danger. États : default,
   hover, focus-visible, active, disabled, loading. Règles d'accessibilité
   incluses.
 - **Champ de saisie** : Texte, nombre, recherche. États : default, focus,
   disabled, error, success. Étiquette toujours associée.
-- **Badge** : Statut (disponible, emprunté, réservé, en retard, bloqué). Couleur
+- **Badge** : Statut (disponible, en_cours, validé, en_retard, bloqué). Couleur
   + icône + libellé. Jamais couleur seule.
 - **Alert** : Information, succès, avertissement, erreur. Formatée selon les
   règles de la marge. Jamais info-couleur-seule.
 - **Progress bar** : Valeur, maximum, étape en cours. Accessibilité incluse.
 - **Toggle** : Bouton basculer, activé/désactivé. Focus clavier, rôle ARIA.
-- **Card** : Mode Bureau (dense), mode Carnet (aéré). En-tête, corps, pied.
-- **Liste** : Items avec métadonnées, état sélectionné, état désactivé.
-- **NavLink** : Navigation principale, secondaire. Focus clavier, focus-visible.
 
 Chaque composant doit inclure :
 
@@ -377,49 +376,52 @@ Chaque composant doit inclure :
 
 Système de nommage clair, évolutif et évitant les collisions :
 
-- **Prefixe global** : `--bf-*` (pour BiblioFlow).
-- **Couleurs** : `--bf-color-porteur`, `--bf-color-en-tête`, `--bf-color-statut-erreur`,
-  `--bf-color-tampon`, `--bf-color-sceau`.
-- **Typographie** : `--bf-police-corps`, `--bf-police-titre`, `--bf-taille-base`,
-  `--bf-ligne-hauteur`.
-- **Espacements** : `--bf-espacement-1`, `--bf-espacement-2`, ..., ou échelle
-  rationnelle `--bf-espacement-4`, `--bf-espacement-8`, etc.
-- **Rayons** : `--bf-rayon-1`, `--bf-rayon-2`.
-- **Ombres** : `--bf-ombre-focus`, `--bf-ombre-elévation`.
-- **Transitions** : `--bf-transiton-rapide`, `--bf-transiton-lente`.
+- **Prefixe global** : `--<prefix>-*` (à remplacer par le préfixe du projet,
+  ex. `--app-*`).
+- **Couleurs** : `--<prefix>-couleur-papier`, `--<prefix>-couleur-encre`,
+  `--<prefix>-couleur-toile`, `--<prefix>-couleur-tampon`,
+  `--<prefix>-couleur-sceau`.
+- **Typographie** : `--<prefix>-police-corps`, `--<prefix>-police-titre`,
+  `--<prefix>-taille-base`, `--<prefix>-ligne-hauteur`.
+- **Espacements** : `--<prefix>-espacement-1`, `--<prefix>-espacement-2`,
+  ..., ou échelle rationnelle `--<prefix>-espacement-4`,
+  `--<prefix>-espacement-8`, etc.
+- **Rayons** : `--<prefix>-rayon-1`, `--<prefix>-rayon-2`.
+- **Ombres** : `--<prefix>-ombre-focus`, `--<prefix>-ombre-elevation`.
+- **Transitions** : `--<prefix>-transiton-rapide`, `--<prefix>-transiton-lente`.
 
 Règles de nommage :
 
-- Utiliser des noms descriptifs, pas de valeurs (ex. `--bf-color-rouge` au
-  lieu de `--bf-color-#d32f2f`).
-- Utiliser des groupes liés au domaine (`bf` pour BiblioFlow) pour éviter
-  les conflits avec d'autres systèmes.
-- Prévoir des alias pour les valeurs dérivées (ex. `--bf-color-ligne-règle`
-  pourrait être une fonction calc() sur `--bf-couleur-encre` et
-  `--bf-couleur-papier`).
+- Utiliser des noms descriptifs, pas de valeurs (ex. `--<prefix>-couleur-rouge`
+  au lieu de `--<prefix>-#d32f2f`).
+- Utiliser des groupes liés au domaine (`<prefix>` pour le projet) pour
+  éviter les conflits avec d'autres systèmes.
+- Prévoir des alias pour les valeurs dérivées (ex. `--<prefix>-couleur-ligne-règle`
+  pourrait être une fonction calc() sur `--<prefix>-couleur-encre` et
+  `--<prefix>-couleur-papier>`).
 
-#### 4.4.2 Préparation React + Tailwind CSS (décision M9)
+#### 4.4.2 Préparation React + Tailwind CSS (décision technique)
 
 Structure de variables CSS prêtes à l'emploi :
 
 ```css
 :root {
-  --bf-color-papier: #faf3e9;
-  --bf-color-encre: #212529;
-  --bf-color-toile: #6b7280;
-  --bf-color-tampon: #f97316;
-  --bf-color-sceau: #1e293b;
-  --bf-font-famille-corps: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --bf-police-titre: "Merriweather", ui-serif, Georgia, serif;
-  --bf-taille-base: 16px;
-  --bf-ligne-hauteur-base: 1.5;
-  --bf-espacement-1: 0.25rem;
-  --bf-espacement-2: 0.5rem;
-  --bf-espacement-4: 1rem;
-  --bf-espacement-6: 1.5rem;
-  --bf-rayon-2: 0.375rem;
-  --bf-transiton-rapide: 150ms ease-out;
-  --bf-rayon-0: 0;
+  --<prefix>-couleur-papier: #faf3e9;
+  --<prefix>-couleur-encre: #212529;
+  --<prefix>-couleur-toile: #6b7280;
+  --<prefix>-couleur-tampon: #f97316;
+  --<prefix>-couleur-sceau: #1e293b;
+  --<prefix>-police-corps: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --<prefix>-police-titre: "Merriweather", ui-serif, Georgia, serif;
+  --<prefix>-taille-base: 16px;
+  --<prefix>-ligne-hauteur-base: 1.5;
+  --<prefix>-espacement-1: 0.25rem;
+  --<prefix>-espacement-2: 0.5rem;
+  --<prefix>-espacement-4: 1rem;
+  --<prefix>-espacement-6: 1.5rem;
+  --<prefix>-rayon-2: 0.375rem;
+  --<prefix>-transiton-rapide: 150ms ease-out;
+  --<prefix>-rayon-0: 0;
 }
 ```
 
@@ -431,7 +433,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bordeaux: {
+        "<prefix>-bordeaux": {
           50: '#faf3e9',
           900: '#1e293b',
         },
@@ -469,7 +471,8 @@ Règles de qualité :
 - Toutes les valeurs CSS doivent être définies une seule fois dans les
   variables racines, puis référencées via les utilitaires Tailwind.
 - Aucune valeur en "magic number" dans les composants ou les pages.
-- Tous les composants doivent respecter les contrastes AA (M11) par défaut.
+- Tous les composants doivent respecter les contrastes AA (décision
+  d'accessibilité du projet) par défaut.
 - Le mode `prefers-reduced-motion` doit annuler toutes les animations
   non essentielles, garder uniquement les transitions essentielles de
   état (focus, hover).
@@ -488,10 +491,84 @@ Règles de qualité :
   besoins du produit, que les hypothèses initiales sont toujours valides
   et qu'aucune nouvelle contradiction n'est apparue.
 
+#### 4.5 Traduction des concepts d'innovation en tokens `--<prefix>-*`
+
+Cette section explique comment consommer l'annexe « Table de liaison Concept & Micro-interaction → Design System » issue de `design-innovation.md` pour produire les tokens CSS correspondants.
+
+**Objectif** : Garantir que chaque concept d'interaction et chaque micro-interaction imaginée par le Skill `design-innovation` puisse être matérialisé dans le Design System sans interprétation arbitraire, en utilisant uniquement les valeurs définies dans les tokens `--<prefix>-*`.
+
+**Principes directeurs** :
+
+1. **Unicité des tokens** : Chaque concept doit avoir une référence token unique. Aucun concept ne doit partager le même token que另一个 concept pour éviter les conflits.
+
+2. **Couleur d'état → Token couleur** :
+   - État "par défaut" → `--cf-couleur-encre` (texte principal)
+   - État "actif/selectionné" → Token couleur accent principal (ex. `--cf-couleur-vert-sante`)
+   - État "alerte/urgent" → Token couleur alerte (ex. `--cf-couleur-orange-action`)
+   - État "erreur" → Token couleur erreur (définir ou utiliser une valeur par défaut)
+   - Micro-interaction "focus" → Token `--cf-ombre-focus`
+
+2. **Typographie → Token typographie** :
+   - Taille de base du concept → `--cf-taille-base` (16px)
+   - Interligne du concept → `--cf-ligne-hauteur-base` (1.5 par défaut, 1.6× en mode éditorial aéré)
+   - Graisse du concept → Utiliser les graisses disponibles (300, 400, 500, 600, 700)
+   - Famille de police → `--cf-police-corps` ou `--cf-police-titre` selon le type de texte
+
+3. **Espacement → Token espacement** :
+   - Marges et paddings du concept → Utiliser l'échelle `--cf-espacement-1`, `--cf-espacement-2`, etc.
+   - Gap entre éléments → Utiliser l'échelle correspondante
+   - Interligne du concept -> Doit respecter `--cf-ligne-hauteur-base` ou `1.6×` en mode éditorial aéré
+
+4. **Durée de transition → Token transition** :
+   - Micro-interaction "fade" → `--cf-transiton-rapide` (150ms ease-out)
+   - Micro-interaction "slide" → `--cf-transiton-rapide` (150ms ease-out) ou `--cf-transiton-lente` (300ms ease-out) selon le type
+   - Micro-interaction "scale" -> Utiliser l'une ou l'autre durée selon l'effet visuel visé
+
+5. **Règle d'accessibilité → Vérification** :
+   - Chaque token valeur doit passer le vérificateur AA (4.5:1 texte, 3:1 graphiques)
+   - Pour seniors/malvoyants : taille minimale 16px, interlignage 1.6× en mode mobile
+   - Vérifier que `prefers-reduced-motion` annule les animations non essentielles
+
+**Schéma de liaison type** :
+
+```
+Concept / État / Micro-interaction
+    ↓
+Rôle chromatique (couleur d'état, couleur accent)
+    ↓
+Token couleur --cf-*
+    ↓
+Typographie (famille, taille, graisse, interligne)
+    ↓
+Token typographie --cf-police-*, --cf-taille-base, --cf-ligne-hauteur-base
+    ↓
+Espacement (marge, padding, gap)
+    ↓
+Token espacement --cf-espacement-*
+    ↓
+Durée de transition
+    ↓
+Token transition --cf-transiton-rapide / --cf-transiton-lente
+    ↓
+Vérification accessibilité (WCAG 2.2 AA renforcé)
+    ↓
+Token d'accessibilité vérifié
+```
+
+**Exemple d'application** :
+
+Depuis l'annexe `design-innovation.md` :
+
+| Concept / État / Micro-interaction | Rôle chromatique | Typographie | Espacement | Durée de transition | Règle d'accessibilité |
+|---|---|---|---|---|---|
+| Flux Saisonnier / État "Consultation" / Transition vers ordonnance | Couleur accent : `--cf-couleur-orange-action` ; fond `--cf-couleur-papier` | Famille `--cf-police-corps` ; taille `1rem` ; graisse `400` ; interligne `1.6×` | Padding `1rem` ; gap `1rem` | Transition `150ms ease-out` (fade-in) | Contraste AA 4.5:1 ; libellé textuel obligatoire |
+
+Ce token mapping doit être complété pour chaque concept documenté dans la section 7 (Annexe) de `design-innovation.md`. Sans mapping complet, le concept est considéré comme incomplet pour la transmission au design-system.
+
 ## 5. Livrable attendu
 
 Un fichier `design-system.md` complet, structuré et sans placeholders,
-généré à la racine du dépôt `artisan-ui-skills/`, contenant :
+généré à la racine du dépôt, contenant :
 
 1. **Architecture des Design Tokens** (section 4) :
    - Couleurs sémantiques et primitives avec ratios de contraste AA.
@@ -501,14 +578,14 @@ généré à la racine du dépôt `artisan-ui-skills/`, contenant :
    - Mouvement et transitions.
 
 2. **Gestion multi-densité / multi-modes** (section 4.2) :
-   - Mode `Bureau` : tokens de densité opérationnelle.
-   - Mode `Carnet` : tokens de respiration éditoriale.
+   - Mode "Bureau" : tokens de densité opérationnelle.
+   - Mode "Carnet" : tokens de respiration éditoriale.
    - Pont entre les modes (valeurs de base partagées).
 
 3. **Éléments signature & Composants** (section 4.3) :
    - Anatomie, variantes, états interactifs et règles d'accessibilité
-     pour les 5 éléments signature (ligne réglée, tampon, cote, marge, carnet).
-   - Documention de 5 composants atomiques/moléculaires supplémentaires
+     pour les 5 éléments signature (ligne réglée, tampon, identifiant, marge, carnet).
+   - Documentation de 5 composants atomiques/moléculaires supplémentaires
      (bouton, champ de saisie, badge, alert, progress bar).
    - Règles CSS / Tailwind de base pour chaque composant.
 
@@ -532,7 +609,7 @@ Avant de terminer, vérifie :
 - [ ] Les typographies sont définies avec des tailles en rem/em, des graisses
     et des interlignages cohérents.
 - [ ] L'échelle d'espacement est cohérente à travers tout le document.
-- [ ] Les modes Bureau et Carnet ont des tokens distincts mais compatibles.
+- [ ] Les modes "Bureau" et "Carnet" ont des tokens distincts mais compatibles.
 - [ ] Chaque composant a des variantes d'états (default, hover, focus-visible,
     active, disabled, error, loading) documentées avec règles d'accessibilité.
 - [ ] Les conventions de nommage des tokens sont respectées partout.
@@ -551,10 +628,10 @@ Si une réponse importante est négative, améliore le résultat avant de finali
 Une fois le `design-system.md` produit, il sera transmis à :
 
 - `web-design` : pourra traduire les tokens et composants en interfaces
-  React + Tailwind CSS, en respectant les modes Bureau et Carnet.
+  React + Tailwind CSS, en respectant les modes "Bureau" et "Carnet".
 - `desktop-design` : adaptera le système pour d'éventuelles applications
-  Desktop natives, en respectant les conventions Windows/Linux sans
-  abandonner l'identité.
+  Desktop natives, en respectant les conventions propres à la plateforme
+  sans abandonner l'identité.
 - `interface-builder` : réalisera les composants UI réels à partir des
   spécifications et composants documentés.
 
@@ -580,5 +657,6 @@ Ton rôle consiste à architecturer un Design System exploitable, accessible
 et cohérent, qui serve de fondation au développement frontend sans le
 limiter.
 
-**Principe final : innove pour améliorer l'expérience, jamais pour
-compliquer l'interface.**
+## 9. Principe final
+
+Innove pour améliorer l'expérience, jamais pour compliquer l'interface.

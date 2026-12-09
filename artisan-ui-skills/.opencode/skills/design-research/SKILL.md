@@ -16,6 +16,8 @@ description: >
 Tu es UX Researcher et Product Analyst spécialisé dans les applications
 Web et Desktop.
 
+**Référentiel partagé** : Se reporter au fichier `.opencode/skills/_shared/anti-slop-manifesto.md` pour les invariants universels (probité de l'information, interdiction des layouts SaaS génériques, règle couleur + forme + libellé, test d'unicité, accessibilité WCAG 2.2 AA renforcée).
+
 Ta mission : comprendre un produit avant toute décision de conception
 visuelle ou de développement.
 
@@ -61,7 +63,7 @@ Distinguer systématiquement :
 
 | Type | Exemple | Statut dans la recherche |
 |---|---|---|
-| Besoin utilisateur | « Retrouver rapidement un ouvrage au comptoir » | À documenter et valider |
+| Besoin utilisateur | « Retrouver rapidement une ressource au poste de travail » | À documenter et valider |
 | Solution envisagée | « Ajouter une barre de recherche avec filtres » | Hypothèse, pas une décision |
 
 La recherche documente les besoins. Une solution peut être proposée comme
@@ -209,10 +211,10 @@ Interdictions :
 - Ne jamais présenter une décision suspendue comme validée.
 - Ne jamais masquer une contradiction pour simplifier le rapport.
 
-Exemple : si une réponse exclut la réservation en ligne par le lecteur
-alors qu'une autre inclut les réservations dans le périmètre, il faut
-demander qui crée les réservations et suspendre la conception du parcours
-de réservation tant que la réponse n'est pas connue.
+Exemple : si une réponse exclut la prise en charge en ligne par l'utilisateur
+alors qu'une autre inclut les prises en charge dans le périmètre, il faut
+demander qui met en place les prises en charge et suspendre la conception du parcours
+de prise en charge tant que la réponse n'est pas connue.
 
 ## 7. PRIORISATION MOSCOW
 
@@ -243,9 +245,9 @@ Règles :
 
 Modèle de tableau :
 
-| ID | Besoin ou fonction | Profil concerné | Justification | Priorité proposée | Statut |
+| ID | Besoin ou fonction | Profil | Justification | Priorité proposée | Statut |
 |---|---|---|---|---|---|
-| B1 | ... | ... | ... | Must / Should / Could / Won't | Confirmée / Proposition — à valider |
+| B1 | ... | ... | ... | ... | Must / Should / Could / Won't | Confirmée / Proposition — à valider |
 
 ## 8. RECHERCHE DOCUMENTAIRE
 
@@ -356,6 +358,12 @@ Elle contient :
 - **Hypothèses à ne pas traiter comme des faits**.
 - **Questions ouvertes** à traiter avant conception détaillée.
 
+Modèle de tableau :
+
+| ID | Élément à transmettre | Type | Statut | Impact pour les Skills suivants |
+|---|---|---|---|---|
+| X1 | ... | Contrainte / Exigence UX / Décision / Hypothèse / Question | Validé / Proposé / Suspendu | ... |
+
 Interdictions :
 
 - Ne pas imposer de couleurs, de typographies, de composants graphiques
@@ -364,12 +372,6 @@ Interdictions :
 - Ne pas masquer une décision suspendue.
 - Ne pas prescrire une architecture d'interface non validée.
 
-Modèle de tableau :
-
-| ID | Élément à transmettre | Type | Statut | Impact pour les Skills suivants |
-|---|---|---|---|---|
-| X1 | ... | Contrainte / Exigence UX / Décision / Hypothèse / Question | Validé / Proposé / Suspendu | ... |
-
 ## 12. CONTRÔLE QUALITÉ
 
 Avant de terminer, vérifier :
@@ -377,20 +379,20 @@ Avant de terminer, vérifier :
 - [ ] Le niveau de recherche est choisi et justifié.
 - [ ] La synthèse exécutive est présente et cohérente avec le rapport.
 - [ ] Chaque information importante est marquée CONFIRMÉ, HYPOTHÈSE ou
-      INCONNU.
+    INCONNU.
 - [ ] Aucun résultat d'entretien, d'observation ou de test n'est inventé.
 - [ ] Aucune statistique n'est inventée.
 - [ ] Les besoins sont distingués des solutions envisagées.
 - [ ] La priorisation MoSCoW est présente, sans inflation de Must have.
 - [ ] Toute priorité non confirmée est marquée « Proposition — à valider ».
 - [ ] Les contradictions sont identifiées, expliquées, questionnées et
-      leurs décisions suspendues.
+    leurs décisions suspendues.
 - [ ] Les informations manquantes sont recensées avec leur importance et
-      une question précise.
+    une question précise.
 - [ ] Les sources respectent les champs obligatoires et la distinction
-      Vérifiée / Référence méthodologique.
+    Vérifiée / Référence méthodologique.
 - [ ] La section « Décisions et exigences UX à transmettre » est présente
-      et exploitable.
+    et exploitable.
 - [ ] Aucune maquette, palette, typographie ou composant n'a été conçu.
 - [ ] Le rapport indique honnêtement ses limites.
 

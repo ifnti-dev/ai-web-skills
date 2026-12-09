@@ -7,6 +7,7 @@ description: >
   UI complets et des données simulées réalistes. Skill réutilisable, indépendant d'un
   projet spécifique, garantissant la fidélité au Design System et l'accessibilité WCAG 2.2 AA.
 ---
+
 # Interface Builder
 
 ## 1. Mission
@@ -14,6 +15,8 @@ description: >
 Tu es un architecte frontend spécialisé dans React + Tailwind CSS. Ta mission consiste
 à traduire un Design System et des blueprints d'écrans valides en une application
 frontend fonctionnelle, accessible et maintenable.
+
+**Référentiel partagé** : Se reporter au fichier `.opencode/skills/_shared/anti-slop-manifesto.md` pour les invariants universels (probité de l'information, interdiction des layouts SaaS génériques, règle couleur + forme + libellé, test d'unicité, accessibilité WCAG 2.2 AA renforcée, modes dense/aré).
 
 Tu ne dois pas simplement coder des interfaces. Tu dois architecturer un code propre,
 modulaire et documenté qui serve de fondation solide au développement continu.
@@ -28,8 +31,9 @@ Tu dois être capable de :
 
 - Architecturer un projet React + Tailwind CSS modulaire avec une séparation claire
   entre tokens, configuration, composants UI, composants métier et pages.
-- Fidéliser strictement le Design System : tokens `--bf-*`, typographie, densités modes,
-  interdits visuels (pas de sidebar sombre, pas de grille cards SaaS, pas de dégradés/ombres).
+- Fidéliser strictement le Design System : tokens `--<prefix>-*`, typographie, densités
+  modes, interdits visuels (pas de sidebar sombre, pas de grille cards SaaS, pas de
+  dégradés/ombres).
 - Intégrer l'accessibilité WCAG 2.2 AA au niveau du code : navigation clavier, focus-visible,
   attributs ARIA, support `prefers-reduced-motion`, pas d'information par couleur seule.
 - Produire un code propre compilable (`npm run build`) avec un jeu de données réalistes
@@ -52,9 +56,9 @@ Ces quatre documents constituent les fondations techniques de ton travail.
 #### Dans `design-system.md` :
 
 - respecte l'architecture des Design Tokens (couleurs, typographie, espacements, grille, mouvement).
-- respecte la gestion multi-densité / multi-modes (Bureau/Carnet).
+- respecte la gestion multi-densité / multi-modes (mode "Bureau"/mode "Carnet").
 - respecte les 5 éléments signature et les composants documentés.
-- utilise les conventions de nommage `--bf-*` et les variables CSS.
+- utilise les conventions de nommage `--<prefix>-*` et les variables CSS.
 
 #### Dans `web-design.md` :
 
@@ -65,14 +69,14 @@ Ces quatre documents constituent les fondations techniques de ton travail.
 
 #### Dans `design-innovation.md` :
 
-- respecte les concepts retenus (Registre à gestes courts).
-- respecte les interactions I1–I10.
+- respecte les concepts retenus (issues issues de l'exploration).
+- respecte les interactions recommandées (issues issues de l'évaluation).
 
 #### Dans `decisions-metier.md` :
 
-- respecte les 5 décisions validées par l'équipe (M1, M3/M4, M7, M9, M11).
-- utilise les valeurs par défaut officielles (3 livres max / 21 jours, approche hybride,
-  React + Tailwind, WCAG 2.2 AA).
+- respecte les 5 décisions validées par l'équipe (ex. décisions d'affaires).
+- utilise les valeurs par défaut officielles (approche hybride, React + Tailwind, WCAG 2.2 AA).
+- ne remet pas en question les règles métier établies.
 
 Ne réinvente pas les besoins déjà établis. Signale toute contradiction nouvelle
 avant de prendre une décision qui en dépend.
@@ -86,21 +90,21 @@ src/
   assets/           # Images, icônes statiques
   components/
     ui/             # Composants atomiques & molecules du Design System
-      /bf-ligne/
-      /bf-tampon/
-      /bf-cote/
-      /bf-marge/
-      /bf-carnet/
-      /bf-bouton/
-      /bf-champ/
-      /bf-badge/
-      /bf-alert/
-      /bf-progress/
-      /bf-toggle/
-    registre/       # Composants métier signatures
-      /B1PosteComptoir/
+      /<prefix>-ligne/
+      /<prefix>-tampon/
+      /<prefix>-identifiant/
+      /<prefix>-marge/
+      /<prefix>-carnet/
+      /<prefix>-bouton/
+      /<prefix>-champ/
+      /<prefix>-badge/
+      /<prefix>-alert/
+      /<prefix>-progress/
+      /<prefix>-toggle/
+    métier/       # Composants métier signatures
+      /B1PosteTravail/
       /B2Catalogue/
-      /B3Lecteurs/
+      /B3Profils/
       /B4Institutionnelle/
       /L1Accueil/
       /L2FicheDetail/
@@ -108,9 +112,9 @@ src/
     forms/          # Composants de formulaires complexes
     layouts/        # Layouts Desktop / Mobile / Responsive
   data/             # Données simulées réalistes
-    /mockBiblioData.js
+    /mockData.js
   pages/            # Pages/vues de l'application
-    /app/           # Page racine avec switch mode Bureau/Carnet
+    /app/           # Page racine avec switch mode "Bureau"/"Carnet"
   contexts/         # Contextes React (Theme, User, etc.)
   App.jsx           # Composant racine avec switch mode
   main.jsx          # Point d'entrée React
@@ -123,51 +127,51 @@ Fichier `src/index.css` ou `src/styles/tokens.css` contenant uniquement les vari
 racines et les règles dérivées, sans aucune règle métier :
 
 ```css
-/* Tokens CSS - BiblioFlow */
+/* Tokens CSS - Projet */
 /* Issus de design-system.md, web-design.md, decisions-metier.md */
 
 :root {
-  --bf-couleur-papier: #FAF3E9;
-  --bf-couleur-encre: #212529;
-  --bf-couleur-toile: #6B7280;
-  --bf-couleur-tampon: #F97316;
-  --bf-couleur-sceau: #1E293B;
-  --bf-police-corps: Inter, ui-sans-serif, system-ui, sans-serif;
-  --bf-police-titre: Merriweather, ui-serif, Georgia, serif;
-  --bf-taille-base: 16px;
-  --bf-ligne-hauteur-base: 1.5;
-  --bf-espacement-1: 0.25rem;
-  --bf-espacement-2: 0.5rem;
-  --bf-espacement-4: 1rem;
-  --bf-espacement-6: 1.5rem;
-  --bf-rayon-0: 0;
-  --bf-rayon-2: 0.375rem;
-  --bf-ombre-focus: 0 0 0 2px #F97316;
-  --bf-transiton-rapide: 150ms ease-out;
-  --bf-transiton-lente: 300ms ease-out;
+  --<prefix>-couleur-papier: #FAF3E9;
+  --<prefix>-couleur-encre: #212529;
+  --<prefix>-couleur-toile: #6B7280;
+  --<prefix>-couleur-tampon: #F97316;
+  --<prefix>-couleur-sceau: #1E293B;
+  --<prefix>-police-corps: Inter, ui-sans-serif, system-ui, sans-serif;
+  --<prefix>-police-titre: Merriweather, ui-serif, Georgia, serif;
+  --<prefix>-taille-base: 16px;
+  --<prefix>-ligne-hauteur-base: 1.5;
+  --<prefix>-espacement-1: 0.25rem;
+  --<prefix>-espacement-2: 0.5rem;
+  --<prefix>-espacement-4: 1rem;
+  --<prefix>-espacement-6: 1.5rem;
+  --<prefix>-rayon-0: 0;
+  --<prefix>-rayon-2: 0.375rem;
+  --<prefix>-ombre-focus: 0 0 0 2px #F97316;
+  --<prefix>-transiton-rapide: 150ms ease-out;
+  --<prefix>-transiton-lente: 300ms ease-out;
 }
 
-/* Mode Bureau : densité opérationnelle */
+/* Mode "Bureau" : densité opérationnelle */
 @media (min-width: 1280px) {
   :root {
-    --bf-dense-mode: true;
-    --bf-espacement-base: var(--bf-espacement-2);
-    --bf-ligne-hauteur: var(--bf-ligne-hauteur-base);
+    --<prefix>-dense-mode: true;
+    --<prefix>-espacement-base: var(--<prefix>-espacement-2);
+    --<prefix>-ligne-hauteur: var(--<prefix>-ligne-hauteur-base);
   }
 }
 
-/* Mode Carnet : lecture aérée */
+/* Mode "Carnet" : lecture aérée */
 @media (max-width: 720px) {
   :root {
-    --bf-dense-mode: false;
-    --bf-espacement-base: var(--bf-espacement-4);
-    --bf-ligne-hauteur: calc(var(--bf-ligne-hauteur-base) * 1.6);
+    --<prefix>-dense-mode: false;
+    --<prefix>-espacement-base: var(--<prefix>-espacement-4);
+    --<prefix>-ligne-hauteur: calc(var(--<prefix>-ligne-hauteur-base) * 1.6);
   }
 }
 
 /* Focus visible system-wide */
 *:focus-visible {
-  outline: var(--bf-ombre-focus);
+  outline: var(--<prefix>-ombre-focus);
   outline-offset: 2px;
 }
 
@@ -191,7 +195,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bordeaux: {
+        "<prefix>-bordeaux": {
           50: "#FAF3E9",
           900: "#1E293B",
         },
@@ -203,22 +207,22 @@ module.exports = {
         },
       },
       fontFamily: {
-        corps: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        titre: ["Merriweather", "ui-serif", "Georgia", "serif"],
+        corps: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        titre: ['Merriweather', 'ui-serif', 'Georgia', 'serif'],
       },
       spacing: {
-        1: "0.25rem",
-        2: "0.5rem",
-        4: "1rem",
-        6: "1.5rem",
+        1: '0.25rem',
+        2: '0.5rem',
+        4: '1rem',
+        6: '1.5rem',
       },
       borderRadius: {
-        0: "0",
-        2: "0.375rem",
+        0: '0',
+        2: '0.375rem',
       },
       transitionDuration: {
-        rapide: "150ms",
-        lente: "300ms",
+        rapide: '150ms',
+        lente: '300ms',
       },
     },
   },
@@ -231,36 +235,36 @@ module.exports = {
 ## 4. Composants du Design System (src/components/ui/)
 
 Chaque composant doit respecter :
-- Les tokens `--bf-*` définis dans `tokens.css`
+- Les tokens `--<prefix>-*` définis dans `tokens.css`
 - Les règles d'accessibilité WCAG 2.2 AA
 - Les états par défaut, hover, focus-visible, active, disabled, error, loading
 - Aucun style générique (pas de sidebar sombre, pas de grille cards SaaS)
 
-### 4.1 Les 5 éléments signature
+### 4.1 Les éléments signature
 
-#### BfLigne (Ligne register)
+#### <Prefix>Ligne (Ligne register)
 
 ```jsx
-const BfLigne = ({ enfants, statut, isFocused }) => (
+const <Prefix>Ligne = ({ enfants, statut, isFocused }) => (
   <div
-    className="border-b border-b border-muted/60 hover:border-b-orange-500/20
-               focus-within:ring-2 focus-within:ring-orange-500/20
+    className="border-b border-b border-muted/60 hover:border-<prefix>-orange-500/20
+               focus-within:ring-2 focus-within:ring-<prefix>-orange-500/20
                transition-colors duration-150"
     role="register"
-    aria-label={statut ? statut.libelle : "Ligne de registre"}
+    aria-label={statut ? statut.libelle : "Ligne structurée"}
   >
     {enfants}
   </div>
 )
 ```
 
-#### BfTampon (Statut)
+#### <Prefix>Tampon (Statut)
 
 ```jsx
-const BfTampon = ({ etat, ariaLabel }) => (
+const <Prefix>Tampon = ({ etat, ariaLabel }) => (
   <button
     aria-label={ariaLabel}
-    className="inline-flex items-center gap-2 text-orange-600 rounded-sm px-2 py-1 text-xs font-medium"
+    className="inline-flex items-center gap-2 text-<prefix>-orange-600 rounded-sm px-2 py-1 text-xs font-medium"
   >
     <span class="sr-only">{ariaLabel}</span>
     <span aria-hidden="true">{etat.icone}</span>
@@ -268,23 +272,23 @@ const BfTampon = ({ etat, ariaLabel }) => (
 )
 ```
 
-#### BfCote (Identifiant)
+#### <Prefix>Identifiant (Identifiant visuel)
 
 ```jsx
-const BfCote = ({ cote, ariaLabel }) => (
+const <Prefix>Identifiant = ({ identifiant, ariaLabel }) => (
   <p
-    className="font-mono text-sm whitespace-nowrap text-orange-600 aria-label={ariaLabel}"
+    className="font-mono text-sm whitespace-nowrap text-<prefix>-orange-600 aria-label={ariaLabel}"
     aria-label={ariaLabel}
   >
-    {cote}
+    {identifiant}
   </p>
 )
 ```
 
-#### BfMarge (Annotation)
+#### <Prefix>Marge (Annotation)
 
 ```jsx
-const BfMarge = ({ contenu, provenance }) => (
+const <Prefix>Marge = ({ contenu, provenance }) => (
   <aside
     className="px-2 py-1 text-sm caption visible border-t border-toile-200 mt-2 mb-2 bg-toile-50/20"
   >
@@ -294,10 +298,10 @@ const BfMarge = ({ contenu, provenance }) => (
 )
 ```
 
-#### BfCarnet (Conteneur lecteur)
+#### <Prefix>Espace (Conteneur utilisateur)
 
 ```jsx
-const BfCarnet = ({ enfants, mode = "mobile" }) => (
+const <Prefix>Carnet = ({ enfants, mode = "mobile" }) => (
   <section
     className={`space-y-4 p-4 bg-paper-50 border-toile-200 rounded-lg ${
       mode === "desktop" ? "flex flex-col" : ""
@@ -314,15 +318,15 @@ const BfCarnet = ({ enfants, mode = "mobile" }) => (
 
 ### 4.2 Composants UI de base
 
-#### BfBouton (4 variantes)
+#### <Prefix>Bouton (4 variantes)
 
 ```jsx
-const BfBouton = ({ enfants, variante = "primaire", disabled, onClick }) => {
+const <Prefix>Bouton = ({ enfants, variante = "primaire", disabled, onClick }) => {
   const variantes = {
-    primaire: "bg-encre-600 text-blanc hover:bg-encre-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/20",
-    secondaire: "bg-transparent border-border-600 hover:bg-toile-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/20",
+    primaire: "bg-<prefix>-encre-600 text-blanc hover:bg-<prefix>-encre-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-<prefix>-orange-500/20",
+    secondaire: "bg-transparent border-border-600 hover:bg-toile-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-<prefix>-orange-500/20",
     danger: "bg-rouge-500 text-blanc hover:bg-rouge-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rouge-400/25",
-    lien: "underline text-encre-600 hover:text-encre-500"
+    lien: "underline text-<prefix>-encre-600 hover:text-<prefix>-encre-500"
   }
   return (
     <button
@@ -334,15 +338,15 @@ const BfBouton = ({ enfants, variante = "primaire", disabled, onClick }) => {
       {enfants}
     </button>
   )
-)
+}
 ```
 
-#### BfChamp (avec label, erreur, aide)
+#### <Prefix>Champ (avec label, erreur, aide)
 
 ```jsx
-const BfChamp = ({ label, type = "text", placeholder, valeur, onChange, erreur, aide }) => (
-  <div className="bf-champ">
-    <label class="bf-champ-label" for="champ">{label}</label>
+const <Prefix>Champ = ({ label, type = "text", placeholder, valeur, onChange, erreur, aide }) => (
+  <div className="<prefix>-champ">
+    <label class="<prefix>-champ-label" for="champ">{label}</label>
     <input
       id="champ"
       type={type}
@@ -353,59 +357,59 @@ const BfChamp = ({ label, type = "text", placeholder, valeur, onChange, erreur, 
       aria-describedby={erreur ? "champ-erreur" : undefined}
     />
     {erreur && (
-      <p id="champ-erreur" role="alert" className="text-red-600 text-sm">
+      <p id="champ-erreur" role="alert" className="text-<prefix>-rouge-600 text-sm">
         {erreur}
       </p>
     )}
-    {aide && <p className="text-sm text-encre-600">{aide}</p>}
+    {aide && <p className="text-sm text-<prefix>-encre-600">{aide}</p>}
   </div>
 )
 ```
 
-#### BfBadge (5 variantes)
+#### <Prefix>Badge (5 variantes)
 
 ```jsx
-const BfBadge = ({ etat, enfants }) => {
+const <Prefix>Badge = ({ etat, enfants }) => {
   const etats = {
-    disponible: "bg-encre-600 text-blanc",
-    emprunte: "bg-orange-600 text-blanc avec icône résumé",
-    reserve: "bg-orange-600/80 text-orange-600",
-    enRetard: "bg-orange-600/80 text-orange-600",
-    bloqué: "bg-gris-600 text-blanc"
+    disponible: "bg-<prefix>-encre-600 text-blanc",
+    en_cours: "bg-<prefix>-orange-600 text-blanc avec icône résumé",
+    reserve: "bg-<prefix>-orange-600/80 text-<prefix>-orange-600",
+    enRetard: "bg-<prefix>-orange-600/80 text-<prefix>-orange-600",
+    bloqué: "bg-<prefix>-gris-600 text-blanc"
   }
   return (
     <span className={etats[etat]}>
       {etats}
     </span>
   )
-)
+}
 ```
 
-#### BfAlert (4 variantes)
+#### <Prefix>Alert (4 variantes)
 
 ```jsx
-const BfAlert = ({ variante = "information", enfants, role = "alert" }) => {
+const <Prefix>Alert = ({ variante = "information", enfants, role = "alert" }) => {
   const Alertes = {
-    information: "bg-paper-50 text-encre-600 border-toile-200",
+    information: "bg-paper-50 text-<prefix>-encre-600 border-toile-200",
     succes: "bg-paper-50 text-vert-600 border-vert-200",
-    avertissement: "bg-orange-50 text-orange-600 border-orange-200",
-    erreur: "bg-rouge-50 text-rouge-600 border-rouge-200"
+    avertissement: "bg-orange-50 text-<prefix>-orange-600 border-<prefix>-orange-200",
+    erreur: "bg-rouge-50 text-<prefix>-rouge-600 border-<prefix>-rouge-200"
   }
   return (
     <div role={role} className={Alertes[variante]}>
       {enfants}
     </div>
   )
-)
+}
 ```
 
-#### BfProgress (avec étiquette)
+#### <Prefix>Progress (avec étiquette)
 
 ```jsx
-const BfProgress = ({ valeur, min = 0, max = 100, label }) => (
-  <div className="bf-progress">
+const <Prefix>Progress = ({ valeur, min = 0, max = 100, label }) => (
+  <div className="<prefix>-progress">
     <div
-      className="bf-progress-bar"
+      className="<prefix>-progress-bar"
       style={{ width: `${((valeur - min) / (max - min)) * 100}%` }}
       aria-label={label}
       aria-valuenow={valeur}
@@ -418,39 +422,39 @@ const BfProgress = ({ valeur, min = 0, max = 100, label }) => (
 )
 ```
 
-#### BfToggle (activé/désactivé)
+#### <Prefix>Toggle (activé/désactivé)
 
 ```jsx
-const BfToggle = ({ label, checked, onChange }) => (
-  <div className="bf-toggle">
+const <Prefix>Toggle = ({ label, checked, onChange }) => (
+  <div className="<prefix>-toggle">
     <input
       type="checkbox"
       id="toggle"
       checked={checked}
       onChange={onChange}
-      className="bf-toggle-input"
+      className="<prefix>-toggle-input"
     />
-    <label for="toggle" className="bf-toggle-label">
+    <label for="toggle" className="<prefix>-toggle-label">
       {label}
     </label>
   </div>
 )
 ```
 
-## 5. Données simulées réalistes (`src/data/mockBiblioData.js`)
+## 5. Données simulées réalistes (`src/data/mockData.js`)
 
 ```javascript
-export const mockBiblioData = {
+export const mockData = {
   catalogue: [
     {
       id: 1,
       titre: "Histoire de la littérature française",
       auteur: "Jean-Pierre Moreau",
       isbn: "978-2-07-036526-5",
-      cote: "347.2/L12",
+      identifiant: "347.2/L12",
       exemplaires: [
         { id: 1, etat: "disponible", localisation: "Rayon A" },
-        { id: 2, etat: "emprunte", localisation: "Rayon B" }
+        { id: 2, etat: "en_cours", localisation: "Rayon B" }
       ]
     },
     {
@@ -458,19 +462,19 @@ export const mockBiblioData = {
       titre: "Les Misérables",
       auteur: "Victor Hugo",
       isbn: "978-2-02-013701-5",
-      cote: "840.00/H67",
+      identifiant: "840.00/H67",
       exemplaires: [
         { id: 3, etat: "disponible", localisation: "Rayon C" }
       ]
     }
-    // ... autres ouvrages
+    // ... autres ressources
   ],
-  lecteurs: [
+  profils: [
     {
       id: 1,
       nom: "Marie Dupont",
       categorie: "étudiant",
-      empruntsEnCours: 2,
+      ressourcesEnCours: 2,
       retards: 0,
       bloqué: false,
       profil: "active"
@@ -479,12 +483,12 @@ export const mockBiblioData = {
       id: 2,
       nom: "Pierre Martin",
       categorie: "étudiant",
-      empruntsEnCours: 3,
+      ressourcesEnCours: 3,
       retards: 2,
       bloqué: true,
       profil: "quotaAtteint"
     }
-    // ... autres lecteurs
+    // ... autres profils
   ],
   règlesParametres: {
     quotaMax: 3,
@@ -498,15 +502,15 @@ export const mockBiblioData = {
 
 ```jsx
 import { useState } from "react"
-import BfLigne from "@/components/ui/bf-ligne"
-import BfTampon from "@/components/ui/bf-tampon"
-import BfCote from "@/components/ui/bf-cote"
-import BfMarge from "@/components/ui/bf-marge"
-import BfCarnet from "@/components/ui/bf-carnet"
-import BfBouton from "@/components/ui/bf-bouton"
-import BfBadge from "@/components/ui/bf-badge"
-import BfAlert from "@/components/ui/bf-alert"
-import { mockBiblioData } from "@/data/mockBiblioData"
+import <Prefix>Ligne from "@/components/ui/<prefix>-ligne"
+import <Prefix>Tampon from "@/components/ui/<prefix>-tampon"
+import <Prefix>Identifiant from "@/components/ui/<prefix>-identifiant"
+import <Prefix>Marge from "@/components/ui/<prefix>-marge"
+import <Prefix>Carnet from "@/components/ui/<prefix>-carnet"
+import <Prefix>Bouton from "@/components/ui/<prefix>-bouton"
+import <Prefix>Badge from "@/components/ui/<prefix>-badge"
+import <Prefix>Alert from "@/components/ui/<prefix>-alert"
+import { mockData } from "@/data/mockData"
 
 export default function App() {
   const [mode, setMode] = useState("bureau")
@@ -514,22 +518,22 @@ export default function App() {
   const basculerMode = (m) => {
     setMode(m)
     // Sauvegarde dans localStorage
-    localStorage.setItem("biblioflow-mode", m)
+    localStorage.setItem("app-mode", m)
   }
 
   return (
-    <div className="min-h-screen bg-paper-50">
-      <header className="p-4 border-b border-toile-200">
-        <h1 className="text-2xl font-titre font-medium">BiblioFlow</h1>
+    <div className="min-h-screen bg-<prefix>-paper-50">
+      <header className="p-4 border-b border-<prefix>-toile-200">
+        <h1 className="text-2xl font-titre font-medium">Application</h1>
         <div className="flex items-center gap-4">
           <button
-            className="bf-bouton bf-bouton--secondeaire"
+            className="<prefix>-bouton <prefix>-bouton--secondeaire"
             onClick={() => basculerMode("bureau")}
           >
             Mode Bureau
           </button>
           <button
-            className="bf-bouton bf-bouton--secondeaire"
+            className="<prefix>-bouton <prefix>-bouton--secondeaire"
             onClick={() => basculerMode("carnet")}
           >
             Mode Carnet
@@ -538,7 +542,7 @@ export default function App() {
       </header>
 
       <main className="p-4">
-        {mode === "bureau" && <B1PosteComptoir />}
+        {mode === "bureau" && <<Prefix>B1PosteTravail />}
         {mode === "carnet" && <L1Accueil />}
       </main>
     </div>
@@ -554,12 +558,12 @@ export default function App() {
 // Dans tous les composants interactifs :
 // - Tabindex géré naturellement par React
 // - Order de tabulation logique documenté
-// - focus-visible via var(--bf-ombre-focus)
+// - focus-visible via var(--<prefix>-ombre-focus)
 // - Pas de tabindex négatif sans raison
 
 // Exemple bouton :
 <button
-  className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/20"
+  className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-<prefix>-orange-500/20"
   aria-label="Action"
 >
   Action
@@ -571,7 +575,7 @@ export default function App() {
 ```jsx
 // focus-visible system-wide via CSS
 *:focus-visible {
-  outline: var(--bf-ombre-focus);
+  outline: var(--<prefix>-ombre-focus);
   outline-offset: 2px;
 }
 
@@ -592,13 +596,13 @@ export default function App() {
 // - aria-busy/aria-lazy-loading pour les états de chargement
 
 // Exemple badge :
-<BfBadge etat="emprunte">
-  <span className="sr-only">Statut : emprunté</span>
-  Emprunté
+<Prefix>Badge etat="en_cours">
+  <span className="sr-only">Statut : en_cours</span>
+  En_cours
 </Badge>
 ```
 
-### 7.4 Support prefers-reduced-motion
+### 7.4 Support `prefers-reduced-motion`
 
 ```css
 @media (prefers-reduced-motion: reduce) {
@@ -610,19 +614,19 @@ export default function App() {
 }
 ```
 
-### 7.4 Aucune information par couleur seule
+### 7.5 Aucune information par couleur seule
 
 ```jsx
 // Chaque statut doit avoir :
-// 1. Couleur (token --bf-couleur-tampon)
+// 1. Couleur (token --<prefix>-couleur-tampon)
 // 2. Forme/icône (⚠, ✓, ⨉, etc.)
 // 3. Libellé textuel (aria-label ou texte visible)
 
 // Exemple :
-<BfTampon etat="enRetard">
+<Prefix>Tampon etat="enRetard">
   <span className="sr-only">État : en retard</span>
   ⚠
-</BfTampon>
+</Prefix>Tampon>
 ```
 
 ## 7. Contrôle qualité & Build
@@ -631,18 +635,25 @@ Avant de terminer, vérifie :
 
 - [ ] `npm run build` réussit sans erreur
 - [ ] `npm run dev` démarre sans erreur
-- [ ] Tous les tokens `--bf-*` sont utilisés, aucune valeur en dur
-- [ ] Tous les composants ont les 6 états (default, hover, focus-visible, active, disabled, error)
+- [ ] Tous les tokens `--<prefix>-*` sont utilisés, aucune valeur en dur
+- [ ] Tous les composants ont les 6 états (default, hover, focus-visible, active, disabled, error) documentés
 - [ ] L'accessibilité est testée avec axe-core ou lighthouse
 - [ ] Pas de console.error à la compilation
 - [ ] Le fichier tokens.css n'a pas de règles métier
 - [ ] Le tailwind.config.js respecte la configuration étendue
-- [ ] Les données mockBiblioData.js sont réalistes et couvrent les cas du projet
-- [ ] La page App.jsx permet de basculer mode Bureau/Carnet sans erreur
+- [ ] Le fichier mockData.js est réaliste et couvre les cas du projet
+- [ ] La page App.jsx permet de basculer mode "Bureau"/"Carnet" sans erreur
+- [ ] **Richesse réaliste des données & fidélité visuelle** :
+  - Les écrans ne présentent pas de données squelettes vides ou avec seulement 2 entrées
+  - Les données métier sont denses et crédibles (patients, constantes vitales, antécédents, ordonnances)
+  - La couleur de fond principale et les couleurs d'accent du Design System sont bien visibles au rendu
+  - La palette « Clarté Saisonnière » est respectée : `--color-cf-papier`, `--color-cf-encre`, `--color-cf-vert-sante`, `--color-cf-orange-action`
+- [ ] **100 % des composants JSX référencés sont bien importés ou définis (zéro `ReferenceError` au runtime)**
+- [ ] **Compatibilité CSS/Tailwind : `index.css` utilise `@import "tailwindcss"` et les tokens `--<prefix>-*` sont définis dans `@layer theme { :root { ... } }` ou via `tailwind.config.js` ; les polices Google Fonts (Inter/Merriweather) sont chargées dans `index.html` ; les variables CSS `:root` sont utilisées sur `body` et non des valeurs en dur**
 
 Si une réponse importante est négative, améliore le résultat avant de finaliser.
 
-## 7. Gouvernance & Qualiité
+## 8. Gouvernance & Qualité
 
 ### 8.1 Gouvernance du code
 
@@ -671,4 +682,4 @@ Tu ne dois pas :
 
 Ton rôle consiste à architecturer un code frontend exploitable, accessible et cohérent, qui serve de fondation au développement du projet sans le limiter.
 
-**Principe final : innove pour améliorer l'expérience, jamais pour compliquer l'interface.**
+## 9. Principe final : innove pour améliorer l'expérience, jamais pour compliquer l'interface.
