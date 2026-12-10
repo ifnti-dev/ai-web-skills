@@ -1,0 +1,105 @@
+/* Tokens CSS - BiblioFlow (Phase 4)
+   Variables CSS racines et règles dérivées issues du design-system.md
+   Aucune règle métier ici — uniquement des valeurs de design system.
+*/
+
+/* Racine : palette officielle */
+:root {
+  --bf-couleur-papier: #FAF3E9;
+  --bf-couleur-encre: #212529;
+  --bf-couleur-toile: #6B7280;
+  --bf-couleur-tampon: #F97316;
+  --bf-couleur-sceau: #1E293B;
+  --bf-police-corps: Inter, ui-sans-serif, system-ui, sans-serif;
+  --bf-police-titre: Merriweather, ui-serif, Georgia, serif;
+  --bf-taille-base: 16px;
+  --bf-ligne-hauteur-base: 1.5;
+  --bf-espacement-1: 0.25rem;
+  --bf-espacement-2: 0.5rem;
+  --bf-espacement-4: 1rem;
+  --bf-espacement-6: 1.5rem;
+  --bf-rayon-0: 0;
+  --bf-rayon-2: 0.375rem;
+  --bf-ombre-focus: 0 0 0 2px #F97316;
+  --bf-transiton-rapide: 150ms ease-out;
+  --bf-transiton-lente: 300ms ease-out;
+}
+
+/* Mode Bureau : densité opérationnelle (viewport ≥ 1280px) */
+@media (min-width: 1280px) {
+  :root {
+    --bf-dense-mode: true;
+    --bf-espacement-base: var(--bf-espacement-2);
+    --bf-ligne-hauteur: var(--bf-ligne-hauteur-base);
+  }
+}
+
+/* Mode Carnet : lecture aérée (viewport ≤ 720px) */
+@media (max-width: 720px) {
+  :root {
+    --bf-dense-mode: false;
+    --bf-espacement-base: var(--bf-espacement-4);
+    --bf-ligne-hauteur: calc(var(--bf-ligne-hauteur-base) * 1.6);
+  }
+}
+
+/* Focus visible system-wide */
+*:focus-visible {
+  outline: var(--bf-ombre-focus);
+  outline-offset: 2px;
+}
+
+/* Reduction of motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* États de statut avec couleur + forme + libellé */
+.statut-disponible {
+  color: var(--bf-couleur-encre);
+  font-weight: 500;
+}
+
+.statut-emprunte {
+  color: var(--bf-couleur-tampon);
+  font-weight: 500;
+  position: relative;
+}
+
+.statut-emprunte::after {
+  content: "⚠";
+  position: absolute;
+  right: -0.5em;
+  font-size: 0.75em;
+}
+
+.statut-reserve {
+  color: #F97316;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+
+.statut-enretard {
+  color: #DC2626;
+  font-weight: 500;
+}
+
+/* Couleurs sémantiques */
+.bg-paper { background-color: var(--bf-couleur-papier); }
+.bg-encre { background-color: var(--bf-couleur-encre); }
+.bg-toile { background-color: var(--bf-couleur-toile); }
+.bg-tampon { background-color: var(--bf-couleur-tampon); }
+.bg-sceau { background-color: var(--bf-couleur-sceau); }
+.text-paper { color: var(--bf-couleur-papier); }
+.text-encre { color: var(--bf-couleur-encre); }
+.text-toile { color: var(--bf-couleur-toile); }
+.text-tampon { color: var(--bf-couleur-tampon); }
+.text-sceau { color: var(--bf-couleur-sceau); }
+.border-paper { border-color: var(--bf-couleur-papier); }
+.border-encre { border-color: var(--bf-couleur-encre); }
+.border-toile { border-color: var(--bf-couleur-toile); }
+.border-tampon { border-color: var(--bf-couleur-tampon); }
